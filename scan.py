@@ -9,6 +9,15 @@ kazdom behu sa dopocita, co sa od poslednej snimky zmenilo (nove porty,
 zmiznute porty, pribudnute/vyriesene CVE, zmena kritickosti). Hosty, ktore
 predtym existovali a teraz sa nenasli, su oznacene ako "zmiznute".
 
+ZMIZNUTE HOSTY (oprava): host sa povazuje za zmizniutý az ked chyba
+DISAPPEAR_AFTER_RUNS po sebe iducich behov (default 3). Jednorazovy vypadok
+crt.sh / DNS ho teda hned neoznaci. Ak v danom behu zlyhal crt.sh (chyba alebo
+0 subdomen pre niektoru domenu), beh sa povazuje za "degradovany" a pocitadlo
+chybania sa v nom nezvysuje. Historia sa viaze na hostname, ale ak sa zmeni
+poradie/mnozina mien na tej istej IP, zaznam sa nasparuje podla spolocneho
+mena (aby sa jeden host nerozdelil na "zmizniuty" + "novy"). Zoznam zmiznutych
+je limitovany az na 500 zaznamov (predtym 50, co skreslovalo pocet).
+
 Vystup: docs/data/assets.json (cita ho docs/index.html)
 
 Volitelne: ak je nastaveny DNSDUMPSTER_API_KEY, pre kazdu domenu z companies.json
@@ -28,6 +37,8 @@ Premenne prostredia:
   PUBLISH_MODE        summary | full   (default: summary)
   SCAN_PREFIXES       1 = dopytaj aj IP z prefixov ASN (default: 0)
   MAX_IPS             limit IP z prefixov na firmu     (default: 500)
+  DISAPPEAR_AFTER_RUNS po kolkych po sebe iducich behoch bez najdenia sa host
+                       povazuje za zmiznuty (default 3)
   DNSDUMPSTER_API_KEY API kluc z dnsdumpster.com (volitelne; bez neho sa
                        zalozka DNS zaznamov nedopocita a ponecha predosle data)
   LEAKIX_API_KEY       API kluc z leakix.net (volitelne)
@@ -158,10 +169,18 @@ CACHE_TTL = timedelta(days=7)
 CVE_ID_RE = re.compile(r"CVE-\d{4}-\d{4,}")
 MAX_SNAPSHOTS = 50
 DISAPPEARED_KEEP_DAYS = 60
+DISAPPEARED_LIST_MAX = 500  # predtym 50 - tvrdy strop skresloval pocet zmiznutych
+DISAPPEAR_AFTER_RUNS = max(1, int(os.environ.get("DISAPPEAR_AFTER_RUNS") or 3))
+HOST_PRIORITY_RE = re.compile(r"^\d+\s+")  # MX zaznamy z DNSDumpster: "10 smtp01.orange.sk"
 
 
 def now_iso():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
+def clean_host(name):
+    """Odstrani prefix priority z MX zaznamov ("10 smtp01.orange.sk" -> "smtp01.orange.sk")."""
+    return HOST_PRIORITY_RE.sub("", (name or "").strip()).strip()
 
 
 def http_json(url, timeout=60, retries=3, headers=None):
@@ -369,7 +388,7 @@ def apply_range_history(cid, rows):
                             "last_classification": last_snap.get("classification", "unknown")})
     disappeared.sort(key=lambda d: d["last_seen"], reverse=True)
     save_json(path, hist)
-    return disappeared[:50]
+    return disappeared[:DISAPPEARED_LIST_MAX]
 
 
 # ---------- Orange-webservice: non-customer hosty cez reverzne DNS nad ASN ----------
@@ -962,7 +981,11 @@ def merge_cves(shodan_cves, extra_cves):
 def collect(company, args, memo, dns_merge=None):
     """dns_merge: {domena: [normalizovane DNS zaznamy s poľom 'ips']} - hosty najdene cez
     DNSDumpster sa pridaju do host_ips PRED dopytom na InternetDB, takze dostanu rovnake
-    porty/CVE detaily ako hosty najdene cez crt.sh."""
+    porty/CVE detaily ako hosty najdene cez crt.sh.
+
+    Vracia (host_ips, prefixes, raw, degraded). degraded=True, ak crt.sh zlyhal alebo
+    vratil 0 subdomen pre niektoru domenu - taky beh sa nesmie pouzit na oznacovanie
+    hostov ako zmiznutych (vypadok zdroja nie je zmiznutie hosta)."""
     prefixes = []
     for a in company.get("asns", []):
         p = get_prefixes(a)
@@ -970,6 +993,7 @@ def collect(company, args, memo, dns_merge=None):
         prefixes += p
 
     host_ips = {}
+    degraded = False
     for d in company.get("domains", []):
         try:
             subs = get_subdomains(d)
@@ -977,6 +1001,10 @@ def collect(company, args, memo, dns_merge=None):
             print(f"[!] crt.sh {d}: {e}", file=sys.stderr)
             subs = []
         print(f"    crt.sh {d}: {len(subs)} subdomen")
+        if not subs:
+            degraded = True
+            print(f"[!] crt.sh {d}: 0 subdomen - beh sa povazuje za degradovany, "
+                  f"hosty sa v nom nebudu oznacovat ako zmiznute", file=sys.stderr)
         with ThreadPoolExecutor(args.threads) as ex:
             for host, ips in ex.map(resolve, subs):
                 for ip in ips:
@@ -985,7 +1013,7 @@ def collect(company, args, memo, dns_merge=None):
     dns_added = 0
     for d in company.get("domains", []):
         for rec in (dns_merge or {}).get(d, []) or []:
-            host = rec.get("host")
+            host = clean_host(rec.get("host"))
             if not host:
                 continue
             for ip in rec.get("ips", []) or []:
@@ -1017,7 +1045,7 @@ def collect(company, args, memo, dns_merge=None):
         d = memo.get(ip) or {}
         if host_ips[ip] or d:
             raw[ip] = d
-    return host_ips, prefixes, raw
+    return host_ips, prefixes, raw, degraded
 
 
 def build_assets(raw, host_ips, prefixes, cache, mode, leakix_map=None, websec_map=None, websec_overrides=None):
@@ -1131,20 +1159,42 @@ def diff_snaps(prev, cur, mode):
     return changes
 
 
-def apply_history(cid, assets, mode):
+def apply_history(cid, assets, mode, degraded=False):
     """Pre kazdy asset doplni first_seen/is_new/changes/history a vrati
-    zoznam predtym videnych hostov, ktori teraz chybaju (zmiznute)."""
+    zoznam predtym videnych hostov, ktori teraz chybaju (zmiznute).
+
+    Host je "zmiznuty" az ked chyba DISAPPEAR_AFTER_RUNS po sebe iducich behov
+    (pocitadlo "missed" v historii). Ak je beh degradovany (vypadok crt.sh),
+    pocitadlo sa nezvysuje. Ak sa zmenila mnozina mien na tej istej IP (a teda
+    aj kluc = prve meno), stary osirely zaznam sa nasparuje podla spolocneho
+    mena, aby sa host nerozdelil na "zmiznuty" + "novy"."""
     path = HISTORY_DIR / f"{cid}.json"
     hist = load_json(path, {})
-    seen_keys = set()
+    current_keys = {asset_key(a) for a in assets}
 
+    # index meno -> kluc, len z OSIERELYCH zaznamov (kluc, ktory v tomto behu nie je pouzity)
+    name_index = {}
+    for k, e in hist.items():
+        if k in current_keys:
+            continue
+        for n in (e.get("names") or [k]):
+            name_index.setdefault(clean_host(n), k)
+
+    seen_keys = set()
     for asset in assets:
         key = asset_key(asset)
-        seen_keys.add(key)
+        if key not in hist:
+            for n in asset["names"]:
+                old = name_index.get(clean_host(n))
+                if old and old in hist and old != key:
+                    hist[key] = hist.pop(old)
+                    break
         entry = hist.setdefault(key, {"first_seen": now_iso(), "last_seen": None,
                                       "names": asset["names"], "snapshots": []})
+        seen_keys.add(key)
         entry["names"] = asset["names"]
         entry["last_seen"] = now_iso()
+        entry["missed"] = 0
         prev = entry["snapshots"][-1] if entry["snapshots"] else None
         cur = make_snapshot(asset, mode)
         asset["is_new"] = prev is None
@@ -1155,10 +1205,19 @@ def apply_history(cid, assets, mode):
             entry["snapshots"] = entry["snapshots"][-MAX_SNAPSHOTS:]
         asset["history"] = entry["snapshots"][-20:][::-1]  # najnovsie prve
 
+    if degraded:
+        print(f"[!] {cid}: degradovany beh (vypadok zdroja) - pocitadla zmiznutia sa nezvysuju",
+              file=sys.stderr)
+
     cutoff = datetime.now(timezone.utc) - timedelta(days=DISAPPEARED_KEEP_DAYS)
-    disappeared = []
+    disappeared, pending = [], 0
     for key, entry in hist.items():
         if key in seen_keys:
+            continue
+        if not degraded:
+            entry["missed"] = entry.get("missed", 0) + 1
+        if entry.get("missed", 0) < DISAPPEAR_AFTER_RUNS:
+            pending += 1
             continue
         try:
             last_seen = datetime.fromisoformat(entry["last_seen"])
@@ -1174,9 +1233,12 @@ def apply_history(cid, assets, mode):
             "last_severity": last_snap.get("max_severity", "unknown"),
         })
     disappeared.sort(key=lambda d: d["last_seen"], reverse=True)
+    if pending:
+        print(f"    {cid}: {pending} hostov chyba, ale este nedosiahli {DISAPPEAR_AFTER_RUNS} behov "
+              f"za sebou (nepovazuju sa za zmiznute)")
 
     save_json(path, hist)
-    return disappeared[:50]
+    return disappeared[:DISAPPEARED_LIST_MAX]
 
 
 # ---------- DNSDumpster: vsetky DNS zaznamy pre domenu ----------
@@ -1291,10 +1353,10 @@ def main():
         except Exception as e:  # noqa: BLE001
             print(f"[!] {c['id']} zlyhalo: {e}", file=sys.stderr)
 
-    all_cves = {v for _, _, raw in collected.values() for d in raw.values() for v in d.get("vulns", [])}
+    all_cves = {v for _, _, raw, _ in collected.values() for d in raw.values() for v in d.get("vulns", [])}
     cache = enrich_cves(all_cves)
 
-    all_ips = {ip for _, _, raw in collected.values() for ip in raw}
+    all_ips = {ip for _, _, raw, _ in collected.values() for ip in raw}
     leakix_max_calls = int(env("LEAKIX_MAX_CALLS") or 100)
     leakix_map = enrich_leakix(all_ips, env("LEAKIX_API_KEY"), leakix_max_calls)
 
@@ -1315,7 +1377,7 @@ def main():
         got = collected.get(c["id"])
         if got and (got[0] or got[2]):
             assets = build_assets(got[2], got[0], got[1], cache, args.mode, leakix_map, websec_map, websec_overrides)
-            disappeared = apply_history(c["id"], assets, args.mode)
+            disappeared = apply_history(c["id"], assets, args.mode, degraded=got[3])
             assets.sort(key=lambda a: (SEV_ORDER.index(a["max_severity"]), -a["cve_count"],
                                        0 if a.get("changes") else 1,
                                        a["names"][0] if a["names"] else ""))
