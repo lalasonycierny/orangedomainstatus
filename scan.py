@@ -39,6 +39,12 @@ Premenne prostredia:
   MAX_IPS             limit IP z prefixov na firmu     (default: 500)
   DISAPPEAR_AFTER_RUNS po kolkych po sebe iducich behoch bez najdenia sa host
                        povazuje za zmiznuty (default 3)
+  INTERNETDB_MAX_NEW   max. novych InternetDB dopytov za cely beh (default 800). Vysledky sa
+                       cachuju 7 dni v data/internetdb_cache.json, zvysok dobehne v dalsich behoch
+  INTERNETDB_MIN_INTERVAL minimalny odstup medzi InternetDB dopytmi v sekundach (default 0.5)
+  SCAN_TIME_BUDGET_MIN casovy rozpocet behu v minutach (default 90) - po jeho vycerpani sa
+                       volitelne kroky (PTR sweep, TLS, InternetDB, Orange-webservice) ukoncia
+                       a vystup sa napriek tomu ulozi (namiesto zrusenia behu runnerom)
   DNSDUMPSTER_API_KEY API kluc z dnsdumpster.com (volitelne; bez neho sa
                        zalozka DNS zaznamov nedopocita a ponecha predosle data)
   LEAKIX_API_KEY       API kluc z leakix.net (volitelne)
@@ -150,6 +156,7 @@ import re
 import socket
 import ssl
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -172,6 +179,15 @@ DISAPPEARED_KEEP_DAYS = 60
 DISAPPEARED_LIST_MAX = 500  # predtym 50 - tvrdy strop skresloval pocet zmiznutych
 DISAPPEAR_AFTER_RUNS = max(1, int(os.environ.get("DISAPPEAR_AFTER_RUNS") or 3))
 HOST_PRIORITY_RE = re.compile(r"^\d+\s+")  # MX zaznamy z DNSDumpster: "10 smtp01.orange.sk"
+INTERNETDB_CACHE_FILE = Path("data/internetdb_cache.json")
+INTERNETDB_TTL = timedelta(days=7)
+START_TIME = time.monotonic()
+TIME_BUDGET_SEC = int(os.environ.get("SCAN_TIME_BUDGET_MIN") or 90) * 60
+
+
+def time_left():
+    """Kolko sekund zostava z casoveho rozpoctu behu (SCAN_TIME_BUDGET_MIN)."""
+    return TIME_BUDGET_SEC - (time.monotonic() - START_TIME)
 
 
 def now_iso():
@@ -434,8 +450,8 @@ def sweep_ptr(prefixes, max_new, cache):
             fresh = entry and "checked_at" in entry and \
                 (now - datetime.fromisoformat(entry["checked_at"])) < PTR_CACHE_TTL
             if not fresh:
-                if checked_now >= max_new:
-                    continue  # rozpocet na tento beh vycerpany, zvysok dobehne inokedy
+                if checked_now >= max_new or time_left() < 600:
+                    continue  # rozpocet (poctu/casu) na tento beh vycerpany, zvysok dobehne inokedy
                 ptr = reverse_dns(ip_s)
                 cache[ip_s] = {"ptr": ptr, "checked_at": now_iso()}
                 entry = cache[ip_s]
@@ -528,11 +544,7 @@ def build_webservice_section(companies, args, memo, cache, leakix_map, websec_ma
         host_ips_raw = sweep_ptr(prefixes, max_new_ptr, ptr_cache)  # {ip: ptr}
         host_ips = {ip: {ptr} for ip, ptr in host_ips_raw.items()}
 
-        todo = [ip for ip in host_ips if ip not in memo]
-        print(f"    InternetDB: {len(todo)} novych IP z {len(host_ips)}")
-        with ThreadPoolExecutor(min(args.threads, 5)) as ex:
-            for ip, data in ex.map(internetdb, todo):
-                memo[ip] = data
+        fetch_internetdb_cached(list(host_ips), memo, args.threads, label=c["id"] + "/webservice")
         raw = {ip: (memo.get(ip) or {}) for ip in host_ips}
 
         assets = build_assets(raw, host_ips, all_prefixes, cache, mode, leakix_map, websec_map, websec_overrides)
@@ -542,7 +554,7 @@ def build_webservice_section(companies, args, memo, cache, leakix_map, websec_ma
         probed = 0
         for a in assets:
             ip = a.get("ip")
-            if not ip or probed >= max_cert_probes:
+            if not ip or probed >= max_cert_probes or time_left() < 300:
                 continue
             cert = probe_tls_cert(ip)
             if cert:
@@ -636,15 +648,129 @@ def resolve(host):
         return host, []
 
 
+_IDB_LOCK = threading.Lock()
+_IDB_STATE = {"consecutive_429": 0, "trips": 0, "paused_until": 0.0, "blocked": False, "last": 0.0}
+IDB_MIN_INTERVAL = float(os.environ.get("INTERNETDB_MIN_INTERVAL") or 0.5)
+
+
 def internetdb(ip):
-    """{} = IP bez dat (404), None = chyba pri dopyte."""
+    """{} = IP bez dat (404), None = chyba / preskocene (vysledok sa NEUKLADA do cache).
+
+    Dopyty su serializovane s odstupom IDB_MIN_INTERVAL. Pri 429 sa nerobia slepe
+    opakovania: po 5 po sebe iducich 429 sa InternetDB na chvilu pozastavi (60 s, potom 120 s...)
+    a po 3 takychto pauzach sa vypne na zvysok behu, aby beh nezablokoval celu pipeline."""
+    if _IDB_STATE["blocked"] or time_left() <= 0:
+        return ip, None
+    with _IDB_LOCK:
+        pause = _IDB_STATE["paused_until"] - time.monotonic()
+        if pause > 0:
+            time.sleep(pause)
+        wait = IDB_MIN_INTERVAL - (time.monotonic() - _IDB_STATE["last"])
+        if wait > 0:
+            time.sleep(wait)
+        _IDB_STATE["last"] = time.monotonic()
     try:
-        data = http_json(f"https://internetdb.shodan.io/{ip}", timeout=30)
-    except Exception as e:  # noqa: BLE001
+        req = urllib.request.Request(f"https://internetdb.shodan.io/{ip}", headers=UA)
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = json.loads(r.read().decode("utf-8", errors="replace"))
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            _IDB_STATE["consecutive_429"] = 0
+            return ip, {}
+        if e.code == 429:
+            with _IDB_LOCK:
+                _IDB_STATE["consecutive_429"] += 1
+                if _IDB_STATE["consecutive_429"] >= 5:
+                    _IDB_STATE["consecutive_429"] = 0
+                    _IDB_STATE["trips"] += 1
+                    delay = 60 * _IDB_STATE["trips"]
+                    _IDB_STATE["paused_until"] = time.monotonic() + delay
+                    print(f"[!] InternetDB: opakovane 429, pauza {delay}s (pauza c. {_IDB_STATE['trips']})",
+                          file=sys.stderr)
+                    if _IDB_STATE["trips"] >= 3:
+                        _IDB_STATE["blocked"] = True
+                        print("[!] InternetDB: trvale 429, dalsie dopyty v tomto behu sa preskakuju "
+                              "(dobehnu z cache/nasledujuci beh)", file=sys.stderr)
+            return ip, None
+        print(f"[!] InternetDB {ip}: HTTP {e.code}", file=sys.stderr)
+        return ip, None
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as e:
         print(f"[!] InternetDB {ip}: {e}", file=sys.stderr)
         return ip, None
-    time.sleep(0.2)
-    return ip, ({} if data is None else data)
+    _IDB_STATE["consecutive_429"] = 0
+    return ip, data
+
+
+IDB_CACHE = None
+IDB_BUDGET = {"left": int(os.environ.get("INTERNETDB_MAX_NEW") or 800)}
+
+
+def idb_cache():
+    global IDB_CACHE
+    if IDB_CACHE is None:
+        IDB_CACHE = load_json(INTERNETDB_CACHE_FILE, {})
+    return IDB_CACHE
+
+
+def save_idb_cache():
+    cache = idb_cache()
+    cutoff = datetime.now(timezone.utc) - timedelta(days=30)
+
+    def _old(e):
+        try:
+            return datetime.fromisoformat(e["fetched"]) < cutoff
+        except (KeyError, ValueError, TypeError):
+            return True
+
+    for k in [k for k, e in cache.items() if _old(e)]:
+        del cache[k]
+    save_json(INTERNETDB_CACHE_FILE, cache)
+
+
+def _idb_fresh(entry):
+    try:
+        age = datetime.now(timezone.utc) - datetime.fromisoformat(entry["fetched"])
+        return age < INTERNETDB_TTL and "data" in entry
+    except (KeyError, ValueError, TypeError):
+        return False
+
+
+def fetch_internetdb_cached(ips, memo, threads, label=""):
+    """Naplni memo[ip] pre vsetky ips: najprv z 7-dnovej cache, potom stiahne najviac
+    INTERNETDB_MAX_NEW novych dopytov na cely beh (najprv IP, ktore sa este nikdy nestahovali).
+    IP, ktore sa nestihli/zlyhali, dostanu stare data z cache alebo None - dobehnu v dalsich behoch."""
+    cache = idb_cache()
+    todo, hits = [], 0
+    for ip in ips:
+        if ip in memo:
+            continue
+        e = cache.get(ip)
+        if e and _idb_fresh(e):
+            memo[ip] = e["data"]
+            hits += 1
+        else:
+            todo.append(ip)
+    todo.sort(key=lambda ip: (ip in cache, cache.get(ip, {}).get("fetched", "")))
+    allowed = max(0, min(len(todo), IDB_BUDGET["left"]))
+    batch, deferred = todo[:allowed], todo[allowed:]
+    IDB_BUDGET["left"] -= len(batch)
+    fetched = failed = 0
+    with ThreadPoolExecutor(min(threads, 3)) as ex:
+        for ip, data in ex.map(internetdb, batch):
+            if data is None:
+                failed += 1
+                continue
+            slim = {k: data[k] for k in ("ports", "tags", "vulns", "cpes") if k in data}
+            cache[ip] = {"fetched": now_iso(), "data": slim}
+            memo[ip] = slim
+            fetched += 1
+    for ip in todo:
+        if ip not in memo:
+            memo[ip] = cache[ip]["data"] if ip in cache else None
+    print(f"    InternetDB ({label}): z cache {hits}, stiahnutych {fetched}, zlyhalo {failed}, "
+          f"odlozenych kvoli rozpoctu {len(deferred)} (zostava rozpocet {IDB_BUDGET['left']})")
+    if _IDB_STATE["blocked"]:
+        print("[!] InternetDB je v tomto behu vypnuty kvoli opakovanym 429", file=sys.stderr)
 
 
 # ---------- CVE obohatenie (Shodan CVEDB, bez kluca) ----------
@@ -1034,11 +1160,7 @@ def collect(company, args, memo, dns_merge=None):
                     added += 1
         print(f"    z prefixov pridanych {added} IP")
 
-    todo = [ip for ip in host_ips if ip not in memo]
-    print(f"    InternetDB: {len(todo)} novych IP z {len(host_ips)}")
-    with ThreadPoolExecutor(min(args.threads, 5)) as ex:
-        for ip, data in ex.map(internetdb, todo):
-            memo[ip] = data
+    fetch_internetdb_cached(list(host_ips), memo, args.threads, label=company["id"])
 
     raw = {}
     for ip in sorted(host_ips, key=ipaddress.ip_address):
@@ -1353,6 +1475,8 @@ def main():
         except Exception as e:  # noqa: BLE001
             print(f"[!] {c['id']} zlyhalo: {e}", file=sys.stderr)
 
+    save_idb_cache()
+
     all_cves = {v for _, _, raw, _ in collected.values() for d in raw.values() for v in d.get("vulns", [])}
     cache = enrich_cves(all_cves)
 
@@ -1410,8 +1534,28 @@ def main():
     ranges = build_ranges_section(companies, max_prefix_details)
 
     webservice_allowed = {h.strip() for h in (env("WEBSERVICE_COMPANIES") or "orange").split(",") if h.strip()}
-    out_companies += build_webservice_section(
-        companies, args, memo, cache, leakix_map, websec_map, websec_overrides, webservice_allowed, ranges)
+    ws_sections = None
+    if time_left() < 600:
+        print(f"[!] Orange-webservice: zostava {int(time_left() // 60)} min z casoveho rozpoctu, "
+              f"krok sa preskakuje", file=sys.stderr)
+    else:
+        try:
+            ws_sections = build_webservice_section(
+                companies, args, memo, cache, leakix_map, websec_map, websec_overrides, webservice_allowed, ranges)
+        except Exception as e:  # noqa: BLE001
+            print(f"[!] Orange-webservice zlyhalo: {e}", file=sys.stderr)
+    if ws_sections is None:
+        if prev_full.get("mode") == args.mode:
+            carried = [c for c in prev_full.get("companies", [])
+                       if str(c.get("id", "")).endswith(WEBSERVICE_HISTORY_SUFFIX)]
+            for c in carried:
+                c["stale"] = True
+            out_companies += carried
+            print(f"[!] Orange-webservice: ponechavam predosle data ({len(carried)} zalozka, stale)",
+                  file=sys.stderr)
+    else:
+        out_companies += ws_sections
+    save_idb_cache()
 
     if not websec_status:
         websec_status = (prev_full.get("websec_status") or {}).get("hosts", {})
