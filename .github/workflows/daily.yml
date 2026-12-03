@@ -27,6 +27,9 @@ jobs:
         run: pip install --quiet cryptography
 
       - name: Run scan
+        # Vlastny limit kroku (kratsi nez limit jobu), aby sa po jeho vycerpani
+        # este stihol vykonat krok "Commit results" s ulozenymi cache subormi.
+        timeout-minutes: 105
         env:
           # Firmy a domeny sa nastavuju v companies.json.
           # Volitelne premenne: Settings -> Secrets and variables -> Actions -> Variables
@@ -41,13 +44,19 @@ jobs:
           WEBSERVICE_COMPANIES: ${{ vars.WEBSERVICE_COMPANIES }}           # volitelne, default "orange"
           WEBSERVICE_MAX_NEW_PTR: ${{ vars.WEBSERVICE_MAX_NEW_PTR }}       # volitelne, default 2000
           WEBSERVICE_MAX_CERT_PROBES: ${{ vars.WEBSERVICE_MAX_CERT_PROBES }} # volitelne, default 200
+          INTERNETDB_MAX_NEW: ${{ vars.INTERNETDB_MAX_NEW }}               # volitelne, default 800 novych dopytov/beh
+          INTERNETDB_MIN_INTERVAL: ${{ vars.INTERNETDB_MIN_INTERVAL }}     # volitelne, default 0.5 s
+          SCAN_TIME_BUDGET_MIN: ${{ vars.SCAN_TIME_BUDGET_MIN }}           # volitelne, default 90 min
+          DISAPPEAR_AFTER_RUNS: ${{ vars.DISAPPEAR_AFTER_RUNS }}           # volitelne, default 3 behy
         run: python scan.py
 
       - name: Commit results
+        # always(): ulozi cache a historiu aj vtedy, ked sken zlyhal alebo narazil na limit casu
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data data/cve_cache.json data/leakix_cache.json data/history data/range_history data/webservice_ptr_cache.json
+          git add docs/data data
           if git diff --cached --quiet; then
             echo "Bez zmien."
           else
