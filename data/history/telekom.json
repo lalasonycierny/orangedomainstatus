@@ -1,7 +1,7 @@
 {
  "101ems.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "101ems.telekom.sk"
@@ -27,7 +27,7 @@
  },
  "acs.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "acs.telekom.sk"
@@ -76,7 +76,7 @@
  },
  "admin.cloud.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "admin.cloud.telekom.sk"
@@ -102,7 +102,7 @@
  },
  "admin.tarsius.nike.cust.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "admin.tarsius.nike.cust.telekom.sk",
@@ -133,7 +133,7 @@
  },
  "admin.tarsius.skoda.cust.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "admin.tarsius.skoda.cust.telekom.sk",
@@ -164,7 +164,7 @@
  },
  "analytics.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "analytics.telekom.sk",
@@ -597,7 +597,7 @@
  },
  "api-analytics.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "api-analytics.telekom.sk"
@@ -626,7 +626,7 @@
  },
  "api1.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "api1.telekom.sk"
@@ -652,7 +652,7 @@
  },
  "apigw-ext.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "apigw-ext.telekom.sk"
@@ -681,11 +681,10 @@
  },
  "autodiscover.external.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
-   "autodiscover.external.telekom.sk",
-   "autodiscover.telekom.sk"
+   "autodiscover.external.telekom.sk"
   ],
   "snapshots": [
    {
@@ -744,7 +743,7 @@
  },
  "autodiscover.predajna.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "autodiscover.predajna.telekom.sk"
@@ -806,8 +805,8 @@
  },
  "autodiscover.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-04T04:28:52+00:00",
-  "missed": 2,
+  "last_seen": "2026-12-06T14:20:25+00:00",
+  "missed": 0,
   "names": [
    "autodiscover.telekom.sk"
   ],
@@ -863,12 +862,46 @@
     "ports": [
      80
     ]
+   },
+   {
+    "counts": {
+     "critical": 0,
+     "high": 0,
+     "low": 0,
+     "medium": 0,
+     "unknown": 0
+    },
+    "cve_count": 0,
+    "cve_ids": [],
+    "date": "2026-12-06T14:20:25+00:00",
+    "kev_count": 0,
+    "max_cvss": null,
+    "max_severity": "none",
+    "ports": []
+   },
+   {
+    "counts": {
+     "critical": 0,
+     "high": 0,
+     "low": 0,
+     "medium": 0,
+     "unknown": 0
+    },
+    "cve_count": 0,
+    "cve_ids": [],
+    "date": "2026-12-06T14:20:25+00:00",
+    "kev_count": 0,
+    "max_cvss": null,
+    "max_severity": "none",
+    "ports": [
+     80
+    ]
    }
   ]
  },
  "bsp.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "bsp.telekom.sk"
@@ -894,7 +927,7 @@
  },
  "bspt.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "bspt.telekom.sk"
@@ -978,7 +1011,7 @@
  },
  "cap.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "cap.telekom.sk"
@@ -1006,7 +1039,7 @@
  },
  "cappor.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "cappor.telekom.sk",
@@ -1037,7 +1070,7 @@
  },
  "citrix.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "citrix.telekom.sk",
@@ -1064,7 +1097,7 @@
  },
  "cloud.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "cloud.telekom.sk",
@@ -1110,7 +1143,7 @@
  },
  "cloudportal.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "cloudportal.telekom.sk"
@@ -1175,7 +1208,7 @@
  },
  "cloudvpn.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "cloudvpn.telekom.sk"
@@ -1201,7 +1234,7 @@
  },
  "db.kaufland-hotspot.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "db.kaufland-hotspot.telekom.sk",
@@ -1231,7 +1264,7 @@
  },
  "db.tale-hotspot.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "db.tale-hotspot.telekom.sk",
@@ -1835,7 +1868,7 @@
  },
  "dc.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "dc.telekom.sk"
@@ -1861,7 +1894,7 @@
  },
  "ditra.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "ditra.telekom.sk"
@@ -1887,7 +1920,7 @@
  },
  "dm.vvn-test.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "dm.vvn-test.telekom.sk"
@@ -1934,7 +1967,7 @@
  },
  "dm.vvn.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "dm.vvn.telekom.sk"
@@ -1979,7 +2012,7 @@
  },
  "dms.vvn.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "dms.vvn.telekom.sk"
@@ -2005,7 +2038,7 @@
  },
  "dns.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "dns.telekom.sk",
@@ -2022,74 +2055,6 @@
     },
     "cve_count": 0,
     "cve_ids": [],
-    "date": "2026-11-17T04:11:45+00:00",
-    "kev_count": 0,
-    "max_cvss": null,
-    "max_severity": "none",
-    "ports": []
-   },
-   {
-    "counts": {
-     "critical": 0,
-     "high": 0,
-     "low": 0,
-     "medium": 0,
-     "unknown": 0
-    },
-    "cve_count": 0,
-    "cve_ids": [],
-    "date": "2026-11-17T04:11:45+00:00",
-    "kev_count": 0,
-    "max_cvss": null,
-    "max_severity": "none",
-    "ports": [
-     53
-    ]
-   },
-   {
-    "counts": {
-     "critical": 0,
-     "high": 0,
-     "low": 0,
-     "medium": 0,
-     "unknown": 0
-    },
-    "cve_count": 0,
-    "cve_ids": [],
-    "date": "2026-11-17T05:55:09+00:00",
-    "kev_count": 0,
-    "max_cvss": null,
-    "max_severity": "none",
-    "ports": []
-   },
-   {
-    "counts": {
-     "critical": 0,
-     "high": 0,
-     "low": 0,
-     "medium": 0,
-     "unknown": 0
-    },
-    "cve_count": 0,
-    "cve_ids": [],
-    "date": "2026-11-17T05:55:09+00:00",
-    "kev_count": 0,
-    "max_cvss": null,
-    "max_severity": "none",
-    "ports": [
-     53
-    ]
-   },
-   {
-    "counts": {
-     "critical": 0,
-     "high": 0,
-     "low": 0,
-     "medium": 0,
-     "unknown": 0
-    },
-    "cve_count": 0,
-    "cve_ids": [],
     "date": "2026-11-17T05:55:09+00:00",
     "kev_count": 0,
     "max_cvss": null,
@@ -2855,6 +2820,74 @@
     "cve_count": 0,
     "cve_ids": [],
     "date": "2026-12-06T12:04:21+00:00",
+    "kev_count": 0,
+    "max_cvss": null,
+    "max_severity": "none",
+    "ports": [
+     53
+    ]
+   },
+   {
+    "counts": {
+     "critical": 0,
+     "high": 0,
+     "low": 0,
+     "medium": 0,
+     "unknown": 0
+    },
+    "cve_count": 0,
+    "cve_ids": [],
+    "date": "2026-12-06T14:20:25+00:00",
+    "kev_count": 0,
+    "max_cvss": null,
+    "max_severity": "none",
+    "ports": []
+   },
+   {
+    "counts": {
+     "critical": 0,
+     "high": 0,
+     "low": 0,
+     "medium": 0,
+     "unknown": 0
+    },
+    "cve_count": 0,
+    "cve_ids": [],
+    "date": "2026-12-06T14:20:25+00:00",
+    "kev_count": 0,
+    "max_cvss": null,
+    "max_severity": "none",
+    "ports": [
+     53
+    ]
+   },
+   {
+    "counts": {
+     "critical": 0,
+     "high": 0,
+     "low": 0,
+     "medium": 0,
+     "unknown": 0
+    },
+    "cve_count": 0,
+    "cve_ids": [],
+    "date": "2026-12-06T14:20:25+00:00",
+    "kev_count": 0,
+    "max_cvss": null,
+    "max_severity": "none",
+    "ports": []
+   },
+   {
+    "counts": {
+     "critical": 0,
+     "high": 0,
+     "low": 0,
+     "medium": 0,
+     "unknown": 0
+    },
+    "cve_count": 0,
+    "cve_ids": [],
+    "date": "2026-12-06T14:20:25+00:00",
     "kev_count": 0,
     "max_cvss": null,
     "max_severity": "none",
@@ -2866,7 +2899,7 @@
  },
  "dokuwiki-panip.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "dokuwiki-panip.telekom.sk",
@@ -2896,7 +2929,7 @@
  },
  "dummy.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "dummy.telekom.sk",
@@ -2964,7 +2997,7 @@
  "dynamic-bband-0.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-0.193-86-32.telekom.sk"
   ],
@@ -2990,7 +3023,7 @@
  "dynamic-bband-1.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-1.193-86-32.telekom.sk"
   ],
@@ -3016,7 +3049,7 @@
  "dynamic-bband-10.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-10.193-86-32.telekom.sk"
   ],
@@ -3045,7 +3078,7 @@
  "dynamic-bband-100.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-100.193-86-32.telekom.sk"
   ],
@@ -3071,7 +3104,7 @@
  "dynamic-bband-101.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-101.193-86-32.telekom.sk"
   ],
@@ -3097,7 +3130,7 @@
  "dynamic-bband-102.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-102.193-86-32.telekom.sk"
   ],
@@ -3123,7 +3156,7 @@
  "dynamic-bband-103.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-103.193-86-32.telekom.sk"
   ],
@@ -3149,7 +3182,7 @@
  "dynamic-bband-104.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-104.193-86-32.telekom.sk"
   ],
@@ -3175,7 +3208,7 @@
  "dynamic-bband-105.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-105.193-86-32.telekom.sk"
   ],
@@ -3203,7 +3236,7 @@
  "dynamic-bband-106.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-106.193-86-32.telekom.sk"
   ],
@@ -3229,7 +3262,7 @@
  "dynamic-bband-107.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-107.193-86-32.telekom.sk"
   ],
@@ -3255,7 +3288,7 @@
  "dynamic-bband-108.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-108.193-86-32.telekom.sk"
   ],
@@ -3281,7 +3314,7 @@
  "dynamic-bband-109.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-109.193-86-32.telekom.sk"
   ],
@@ -3307,7 +3340,7 @@
  "dynamic-bband-11.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-11.193-86-32.telekom.sk"
   ],
@@ -3333,7 +3366,7 @@
  "dynamic-bband-110.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-110.193-86-32.telekom.sk"
   ],
@@ -3361,7 +3394,7 @@
  "dynamic-bband-111.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-111.193-86-32.telekom.sk"
   ],
@@ -3387,7 +3420,7 @@
  "dynamic-bband-112.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-112.193-86-32.telekom.sk"
   ],
@@ -3413,7 +3446,7 @@
  "dynamic-bband-113.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-113.193-86-32.telekom.sk"
   ],
@@ -3439,7 +3472,7 @@
  "dynamic-bband-114.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-114.193-86-32.telekom.sk"
   ],
@@ -3467,7 +3500,7 @@
  "dynamic-bband-115.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-115.193-86-32.telekom.sk"
   ],
@@ -3493,7 +3526,7 @@
  "dynamic-bband-116.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-116.193-86-32.telekom.sk"
   ],
@@ -3519,7 +3552,7 @@
  "dynamic-bband-117.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-117.193-86-32.telekom.sk"
   ],
@@ -3545,7 +3578,7 @@
  "dynamic-bband-118.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-118.193-86-32.telekom.sk"
   ],
@@ -3573,7 +3606,7 @@
  "dynamic-bband-119.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-119.193-86-32.telekom.sk"
   ],
@@ -3599,7 +3632,7 @@
  "dynamic-bband-12.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-12.193-86-32.telekom.sk"
   ],
@@ -3625,7 +3658,7 @@
  "dynamic-bband-120.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-120.193-86-32.telekom.sk"
   ],
@@ -3651,7 +3684,7 @@
  "dynamic-bband-121.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-121.193-86-32.telekom.sk"
   ],
@@ -3679,7 +3712,7 @@
  "dynamic-bband-122.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-122.193-86-32.telekom.sk"
   ],
@@ -3707,7 +3740,7 @@
  "dynamic-bband-123.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-123.193-86-32.telekom.sk"
   ],
@@ -3733,7 +3766,7 @@
  "dynamic-bband-124.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-124.193-86-32.telekom.sk"
   ],
@@ -3759,7 +3792,7 @@
  "dynamic-bband-125.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-125.193-86-32.telekom.sk"
   ],
@@ -3785,7 +3818,7 @@
  "dynamic-bband-126.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-126.193-86-32.telekom.sk"
   ],
@@ -3811,7 +3844,7 @@
  "dynamic-bband-127.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-127.193-86-32.telekom.sk"
   ],
@@ -3837,7 +3870,7 @@
  "dynamic-bband-128.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-128.193-86-32.telekom.sk"
   ],
@@ -3863,7 +3896,7 @@
  "dynamic-bband-129.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-129.193-86-32.telekom.sk"
   ],
@@ -3889,7 +3922,7 @@
  "dynamic-bband-13.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-13.193-86-32.telekom.sk"
   ],
@@ -3915,7 +3948,7 @@
  "dynamic-bband-130.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-130.193-86-32.telekom.sk"
   ],
@@ -3941,7 +3974,7 @@
  "dynamic-bband-131.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-131.193-86-32.telekom.sk"
   ],
@@ -3967,7 +4000,7 @@
  "dynamic-bband-132.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-132.193-86-32.telekom.sk"
   ],
@@ -3993,7 +4026,7 @@
  "dynamic-bband-133.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-133.193-86-32.telekom.sk"
   ],
@@ -4019,7 +4052,7 @@
  "dynamic-bband-134.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-134.193-86-32.telekom.sk"
   ],
@@ -4045,7 +4078,7 @@
  "dynamic-bband-135.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-135.193-86-32.telekom.sk"
   ],
@@ -4071,7 +4104,7 @@
  "dynamic-bband-136.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-136.193-86-32.telekom.sk"
   ],
@@ -4097,7 +4130,7 @@
  "dynamic-bband-137.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-137.193-86-32.telekom.sk"
   ],
@@ -4123,7 +4156,7 @@
  "dynamic-bband-138.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-138.193-86-32.telekom.sk"
   ],
@@ -4149,7 +4182,7 @@
  "dynamic-bband-139.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-139.193-86-32.telekom.sk"
   ],
@@ -4175,7 +4208,7 @@
  "dynamic-bband-14.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-14.193-86-32.telekom.sk"
   ],
@@ -4201,7 +4234,7 @@
  "dynamic-bband-140.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-140.193-86-32.telekom.sk"
   ],
@@ -4227,7 +4260,7 @@
  "dynamic-bband-141.193-86-32.telekom.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
   "last_seen": "2026-10-30T21:39:46+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "dynamic-bband-141.193-86-32.telekom.sk"
   ],
@@ -4252,7 +4285,7 @@
  },
  "eshop.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "eshop.telekom.sk"
@@ -4268,41 +4301,6 @@
     },
     "cve_count": 0,
     "cve_ids": [],
-    "date": "2026-11-11T04:15:11+00:00",
-    "kev_count": 0,
-    "max_cvss": null,
-    "max_severity": "none",
-    "ports": [
-     80,
-     443
-    ]
-   },
-   {
-    "counts": {
-     "critical": 0,
-     "high": 0,
-     "low": 0,
-     "medium": 0,
-     "unknown": 0
-    },
-    "cve_count": 0,
-    "cve_ids": [],
-    "date": "2026-11-12T04:12:44+00:00",
-    "kev_count": 0,
-    "max_cvss": null,
-    "max_severity": "none",
-    "ports": []
-   },
-   {
-    "counts": {
-     "critical": 0,
-     "high": 0,
-     "low": 0,
-     "medium": 0,
-     "unknown": 0
-    },
-    "cve_count": 0,
-    "cve_ids": [],
     "date": "2026-11-12T08:12:44+00:00",
     "kev_count": 0,
     "max_cvss": null,
@@ -5157,6 +5155,43 @@
     "cve_count": 0,
     "cve_ids": [],
     "date": "2026-12-06T12:04:21+00:00",
+    "kev_count": 0,
+    "max_cvss": null,
+    "max_severity": "none",
+    "ports": [
+     443
+    ]
+   },
+   {
+    "counts": {
+     "critical": 0,
+     "high": 0,
+     "low": 0,
+     "medium": 0,
+     "unknown": 0
+    },
+    "cve_count": 0,
+    "cve_ids": [],
+    "date": "2026-12-06T14:20:25+00:00",
+    "kev_count": 0,
+    "max_cvss": null,
+    "max_severity": "none",
+    "ports": [
+     80,
+     443
+    ]
+   },
+   {
+    "counts": {
+     "critical": 0,
+     "high": 0,
+     "low": 0,
+     "medium": 0,
+     "unknown": 0
+    },
+    "cve_count": 0,
+    "cve_ids": [],
+    "date": "2026-12-06T14:20:25+00:00",
     "kev_count": 0,
     "max_cvss": null,
     "max_severity": "none",
@@ -5168,7 +5203,7 @@
  },
  "ews1.vvn.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "ews1.vvn.telekom.sk",
@@ -5217,7 +5252,7 @@
  },
  "expe01.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "expe01.telekom.sk",
@@ -5244,7 +5279,7 @@
  },
  "expe02.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "expe02.telekom.sk",
@@ -5271,7 +5306,7 @@
  },
  "fax2mail.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "fax2mail.telekom.sk",
@@ -5302,7 +5337,7 @@
  },
  "faz.sdwancc.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "faz.sdwancc.telekom.sk",
@@ -5332,7 +5367,7 @@
  },
  "fic.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "fic.telekom.sk"
@@ -5358,7 +5393,7 @@
  },
  "forum-stage.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "forum-stage.telekom.sk"
@@ -5475,7 +5510,7 @@
  },
  "genesys-byoc.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "genesys-byoc.telekom.sk"
@@ -5501,7 +5536,7 @@
  },
  "hybrid.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "hybrid.telekom.sk",
@@ -5528,7 +5563,7 @@
  },
  "ict-support.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "ict-support.telekom.sk"
@@ -5558,7 +5593,7 @@
  },
  "ict-tech-support.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "ict-tech-support.telekom.sk",
@@ -5588,7 +5623,7 @@
  },
  "ict-znuny.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "ict-znuny.telekom.sk"
@@ -7112,7 +7147,7 @@
  },
  "ict.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "ict.telekom.sk"
@@ -7142,7 +7177,7 @@
  },
  "icttt.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "icttt.telekom.sk"
@@ -8274,7 +8309,7 @@
  },
  "iot.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "iot.telekom.sk"
@@ -8305,7 +8340,7 @@
  },
  "kdeje.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "kdeje.telekom.sk"
@@ -8331,7 +8366,7 @@
  },
  "lojalita-biznis-a.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "lojalita-biznis-a.telekom.sk",
@@ -8374,7 +8409,7 @@
  },
  "meraki.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "meraki.telekom.sk"
@@ -8400,7 +8435,7 @@
  },
  "moja-firma.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "moja-firma.telekom.sk",
@@ -8445,7 +8480,7 @@
  },
  "mojafirma.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "mojafirma.telekom.sk",
@@ -8493,7 +8528,7 @@
  },
  "mwfp.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "mwfp.telekom.sk"
@@ -8540,7 +8575,7 @@
  },
  "mwfrinta.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "mwfrinta.telekom.sk"
@@ -8569,7 +8604,7 @@
  },
  "mwftsta.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "mwftsta.telekom.sk"
@@ -8632,7 +8667,7 @@
  },
  "nip.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "nip.telekom.sk"
@@ -8659,7 +8694,7 @@
  "ns.telecom.sk": {
   "first_seen": "2026-11-09T04:16:34+00:00",
   "last_seen": "2026-11-23T12:56:57+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "ns.telecom.sk"
   ],
@@ -8687,7 +8722,7 @@
  "ns2.telecom.sk": {
   "first_seen": "2026-11-09T04:16:34+00:00",
   "last_seen": "2026-11-23T12:56:57+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "ns2.telecom.sk"
   ],
@@ -8714,7 +8749,7 @@
  },
  "o365customer.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "o365customer.telekom.sk"
@@ -8758,7 +8793,7 @@
  },
  "oldmail.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "oldmail.telekom.sk"
@@ -8784,7 +8819,7 @@
  },
  "omniapi.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "omniapi.telekom.sk",
@@ -8816,7 +8851,7 @@
  },
  "oneportal.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "oneportal.telekom.sk"
@@ -9202,7 +9237,7 @@
  },
  "openstack.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "openstack.telekom.sk"
@@ -9250,7 +9285,7 @@
  },
  "partner.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "partner.telekom.sk"
@@ -9276,7 +9311,7 @@
  },
  "pbx-tls.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "pbx-tls.telekom.sk"
@@ -9302,7 +9337,7 @@
  },
  "perf-t-app.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "perf-t-app.telekom.sk",
@@ -9368,7 +9403,7 @@
  },
  "pma.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "pma.telekom.sk"
@@ -9394,7 +9429,7 @@
  },
  "podpora.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "podpora.telekom.sk"
@@ -9420,7 +9455,7 @@
  },
  "portal.vvn-test.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "portal.vvn-test.telekom.sk"
@@ -9554,7 +9589,7 @@
  },
  "posta.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "posta.telekom.sk"
@@ -9580,7 +9615,7 @@
  },
  "prieskum.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "prieskum.telekom.sk",
@@ -9610,7 +9645,7 @@
  },
  "public-analytics.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "public-analytics.telekom.sk"
@@ -9639,7 +9674,7 @@
  },
  "ra.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "ra.telekom.sk"
@@ -9667,7 +9702,7 @@
  },
  "ra1.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "ra1.telekom.sk"
@@ -9695,7 +9730,7 @@
  },
  "ra2.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "ra2.telekom.sk"
@@ -9723,7 +9758,7 @@
  },
  "ra3.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "ra3.telekom.sk"
@@ -9751,7 +9786,7 @@
  },
  "ra4.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "ra4.telekom.sk"
@@ -9777,7 +9812,7 @@
  },
  "ra5.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "ra5.telekom.sk"
@@ -9821,7 +9856,7 @@
  },
  "ragw2.sdwan.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "ragw2.sdwan.telekom.sk"
@@ -9869,7 +9904,7 @@
  },
  "raportal.sdwan.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "raportal.sdwan.telekom.sk"
@@ -9897,7 +9932,7 @@
  },
  "rcs-go-test.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "rcs-go-test.telekom.sk",
@@ -9927,7 +9962,7 @@
  },
  "roaming.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "roaming.telekom.sk"
@@ -14888,7 +14923,7 @@
  },
  "sbc-sprinklr.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "sbc-sprinklr.telekom.sk"
@@ -14914,7 +14949,7 @@
  },
  "sdwan.versa.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "sdwan.versa.telekom.sk"
@@ -14961,7 +14996,7 @@
  },
  "sdwan1.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "sdwan1.telekom.sk"
@@ -15030,7 +15065,7 @@
  },
  "sip-trunk.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "sip-trunk.telekom.sk"
@@ -15056,7 +15091,7 @@
  },
  "smsapi.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "smsapi.telekom.sk",
@@ -15149,7 +15184,7 @@
  },
  "sst-nonprod.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "sst-nonprod.telekom.sk",
@@ -16054,12 +16089,52 @@
      80,
      443
     ]
+   },
+   {
+    "counts": {
+     "critical": 0,
+     "high": 0,
+     "low": 0,
+     "medium": 0,
+     "unknown": 1
+    },
+    "cve_count": 1,
+    "cve_ids": [
+     "CVE-2025-30208"
+    ],
+    "date": "2026-12-06T14:20:25+00:00",
+    "kev_count": 0,
+    "max_cvss": null,
+    "max_severity": "unknown",
+    "ports": [
+     80,
+     443
+    ]
+   },
+   {
+    "counts": {
+     "critical": 0,
+     "high": 0,
+     "low": 0,
+     "medium": 0,
+     "unknown": 0
+    },
+    "cve_count": 0,
+    "cve_ids": [],
+    "date": "2026-12-06T14:20:25+00:00",
+    "kev_count": 0,
+    "max_cvss": null,
+    "max_severity": "none",
+    "ports": [
+     80,
+     443
+    ]
    }
   ]
  },
  "static.eshop.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "static.eshop.telekom.sk"
@@ -16248,7 +16323,7 @@
  },
  "stip-static-0.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-0.185-19-72.telekom.sk"
@@ -16274,7 +16349,7 @@
  },
  "stip-static-1.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-1.185-19-72.telekom.sk"
@@ -16300,7 +16375,7 @@
  },
  "stip-static-10.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-10.185-19-72.telekom.sk"
@@ -16326,7 +16401,7 @@
  },
  "stip-static-100.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-100.185-19-72.telekom.sk"
@@ -16410,7 +16485,7 @@
  },
  "stip-static-101.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-101.185-19-72.telekom.sk"
@@ -16436,7 +16511,7 @@
  },
  "stip-static-102.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-102.185-19-72.telekom.sk"
@@ -16462,7 +16537,7 @@
  },
  "stip-static-103.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-103.185-19-72.telekom.sk"
@@ -16488,7 +16563,7 @@
  },
  "stip-static-104.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-104.185-19-72.telekom.sk"
@@ -16514,7 +16589,7 @@
  },
  "stip-static-105.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-105.185-19-72.telekom.sk"
@@ -16540,7 +16615,7 @@
  },
  "stip-static-106.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-106.185-19-72.telekom.sk"
@@ -16566,7 +16641,7 @@
  },
  "stip-static-107.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-107.185-19-72.telekom.sk"
@@ -16592,7 +16667,7 @@
  },
  "stip-static-108.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-108.185-19-72.telekom.sk"
@@ -16618,7 +16693,7 @@
  },
  "stip-static-109.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-109.185-19-72.telekom.sk"
@@ -16644,7 +16719,7 @@
  },
  "stip-static-11.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-11.185-19-72.telekom.sk"
@@ -16670,7 +16745,7 @@
  },
  "stip-static-110.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-110.185-19-72.telekom.sk"
@@ -16696,7 +16771,7 @@
  },
  "stip-static-111.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-111.185-19-72.telekom.sk"
@@ -16722,7 +16797,7 @@
  },
  "stip-static-112.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-112.185-19-72.telekom.sk"
@@ -16748,7 +16823,7 @@
  },
  "stip-static-113.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-113.185-19-72.telekom.sk"
@@ -16774,7 +16849,7 @@
  },
  "stip-static-114.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-114.185-19-72.telekom.sk"
@@ -16800,7 +16875,7 @@
  },
  "stip-static-115.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-115.185-19-72.telekom.sk"
@@ -16826,7 +16901,7 @@
  },
  "stip-static-116.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-116.185-19-72.telekom.sk"
@@ -16852,7 +16927,7 @@
  },
  "stip-static-117.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-117.185-19-72.telekom.sk"
@@ -16878,7 +16953,7 @@
  },
  "stip-static-119.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-119.185-19-72.telekom.sk"
@@ -16904,7 +16979,7 @@
  },
  "stip-static-12.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-12.185-19-72.telekom.sk"
@@ -16930,7 +17005,7 @@
  },
  "stip-static-120.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-120.185-19-72.telekom.sk"
@@ -16956,7 +17031,7 @@
  },
  "stip-static-121.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-121.185-19-72.telekom.sk"
@@ -16982,7 +17057,7 @@
  },
  "stip-static-122.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-122.185-19-72.telekom.sk"
@@ -17008,7 +17083,7 @@
  },
  "stip-static-123.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-123.185-19-72.telekom.sk"
@@ -17034,7 +17109,7 @@
  },
  "stip-static-124.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-124.185-19-72.telekom.sk"
@@ -17060,7 +17135,7 @@
  },
  "stip-static-125.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-125.185-19-72.telekom.sk"
@@ -17086,7 +17161,7 @@
  },
  "stip-static-126.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-126.185-19-72.telekom.sk"
@@ -17112,7 +17187,7 @@
  },
  "stip-static-127.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-127.185-19-72.telekom.sk"
@@ -17138,7 +17213,7 @@
  },
  "stip-static-128.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-128.185-19-72.telekom.sk"
@@ -17182,7 +17257,7 @@
  },
  "stip-static-129.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-129.185-19-72.telekom.sk"
@@ -17260,7 +17335,7 @@
  },
  "stip-static-13.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-13.185-19-72.telekom.sk"
@@ -17286,7 +17361,7 @@
  },
  "stip-static-130.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-130.185-19-72.telekom.sk"
@@ -17312,7 +17387,7 @@
  },
  "stip-static-131.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-131.185-19-72.telekom.sk"
@@ -17338,7 +17413,7 @@
  },
  "stip-static-132.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-132.185-19-72.telekom.sk"
@@ -17364,7 +17439,7 @@
  },
  "stip-static-133.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-133.185-19-72.telekom.sk"
@@ -17390,7 +17465,7 @@
  },
  "stip-static-134.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-134.185-19-72.telekom.sk"
@@ -17416,7 +17491,7 @@
  },
  "stip-static-135.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-135.185-19-72.telekom.sk"
@@ -17442,7 +17517,7 @@
  },
  "stip-static-136.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-136.185-19-72.telekom.sk"
@@ -17468,7 +17543,7 @@
  },
  "stip-static-137.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-137.185-19-72.telekom.sk"
@@ -17494,7 +17569,7 @@
  },
  "stip-static-138.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-138.185-19-72.telekom.sk"
@@ -17520,7 +17595,7 @@
  },
  "stip-static-139.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-139.185-19-72.telekom.sk"
@@ -17546,7 +17621,7 @@
  },
  "stip-static-14.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-14.185-19-72.telekom.sk"
@@ -17590,7 +17665,7 @@
  },
  "stip-static-140.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-140.185-19-72.telekom.sk"
@@ -17616,7 +17691,7 @@
  },
  "stip-static-141.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-141.185-19-72.telekom.sk"
@@ -17642,7 +17717,7 @@
  },
  "stip-static-142.185-19-72.telekom.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "stip-static-142.185-19-72.telekom.sk"
@@ -17668,7 +17743,7 @@
  },
  "t-app.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "t-app.telekom.sk"
@@ -17731,7 +17806,7 @@
  },
  "tapigw-ext.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "tapigw-ext.telekom.sk"
@@ -17815,7 +17890,7 @@
  },
  "telekom-sk.mail.protection.outlook.com": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "telekom-sk.mail.protection.outlook.com"
@@ -17843,7 +17918,7 @@
  },
  "telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "telekom.sk",
@@ -17888,7 +17963,7 @@
  },
  "test-t-app.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "test-t-app.telekom.sk"
@@ -17935,7 +18010,7 @@
  },
  "test2-t-app.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "test2-t-app.telekom.sk"
@@ -17980,7 +18055,7 @@
  },
  "test3-t-app.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "test3-t-app.telekom.sk"
@@ -18024,7 +18099,7 @@
  },
  "tmsp.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "tmsp.telekom.sk"
@@ -18053,7 +18128,7 @@
  },
  "tower.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "tower.telekom.sk"
@@ -18079,7 +18154,7 @@
  },
  "tscreen.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "tscreen.telekom.sk",
@@ -18175,7 +18250,7 @@
  "tufin.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
   "last_seen": "2026-11-20T04:12:13+00:00",
-  "missed": 4,
+  "missed": 5,
   "names": [
    "tufin.telekom.sk"
   ],
@@ -18200,7 +18275,7 @@
  },
  "twic.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "twic.telekom.sk"
@@ -18226,7 +18301,7 @@
  },
  "uctovnictvo.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "uctovnictvo.telekom.sk"
@@ -18252,7 +18327,7 @@
  },
  "validate.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "validate.telekom.sk"
@@ -37269,7 +37344,7 @@
  },
  "vysielackydb.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "vysielackydb.telekom.sk"
@@ -37665,7 +37740,7 @@
  },
  "webex-site.scph.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "webex-site.scph.telekom.sk"
@@ -37691,7 +37766,7 @@
  },
  "whistleblower.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "whistleblower.telekom.sk"
@@ -37978,7 +38053,7 @@
  },
  "whps.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "whps.telekom.sk"
@@ -38004,7 +38079,7 @@
  },
  "wic.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "wic.telekom.sk"
@@ -38064,7 +38139,7 @@
  },
  "xpweext.scph.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "xpweext.scph.telekom.sk"
@@ -38090,7 +38165,7 @@
  },
  "young-test.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "young-test.telekom.sk"
@@ -38116,7 +38191,7 @@
  },
  "young.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "young.telekom.sk"
@@ -38145,7 +38220,7 @@
  },
  "zona.telekom.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-06T12:04:21+00:00",
+  "last_seen": "2026-12-06T14:20:25+00:00",
   "missed": 0,
   "names": [
    "zona.telekom.sk"

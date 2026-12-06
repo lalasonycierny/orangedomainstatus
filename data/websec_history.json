@@ -1,0 +1,20 @@
+{
+ "orange.sk": {
+  "history": [
+   {
+    "date": "2026-12-06T14:20:25+00:00",
+    "findings": 16,
+    "status": "failed"
+   }
+  ]
+ },
+ "www.orange.sk": {
+  "history": [
+   {
+    "date": "2026-12-06T14:20:25+00:00",
+    "findings": 28,
+    "status": "failed"
+   }
+  ]
+ }
+}
