@@ -5,6 +5,11 @@
     "date": "2026-12-06T14:20:25+00:00",
     "findings": 16,
     "status": "failed"
+   },
+   {
+    "date": "2026-12-08T16:17:12+00:00",
+    "findings": 16,
+    "status": "failed"
    }
   ]
  },
@@ -12,6 +17,11 @@
   "history": [
    {
     "date": "2026-12-06T14:20:25+00:00",
+    "findings": 28,
+    "status": "failed"
+   },
+   {
+    "date": "2026-12-08T16:17:12+00:00",
     "findings": 28,
     "status": "failed"
    }
