@@ -944,12 +944,15 @@ def parse_nuclei_report(path):
             rec = json.loads(line)
         except json.JSONDecodeError:
             continue
+        if not isinstance(rec, dict):
+            # napr. "[]" z fallbacku vo workflow, ked sa nuclei nenainstaluje
+            continue
         raw_host = rec.get("host") or rec.get("matched-at") or ""
         host = (urllib.parse.urlparse(raw_host).hostname or raw_host).lower().strip("/")
         if not host:
             continue
-        info = rec.get("info", {}) or {}
-        classification = info.get("classification") or {}
+        info = rec.get("info") if isinstance(rec.get("info"), dict) else {}
+        classification = info.get("classification") if isinstance(info.get("classification"), dict) else {}
         cve_ids = classification.get("cve-id") or []
         cid = cve_ids[0].upper() if cve_ids and CVE_ID_RE.fullmatch(str(cve_ids[0]).upper()) else \
             "NUCLEI-" + str(rec.get("template-id", "?"))
