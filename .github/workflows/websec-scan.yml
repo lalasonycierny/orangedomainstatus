@@ -35,7 +35,7 @@ concurrency:
 jobs:
   baseline_and_nuclei:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -100,6 +100,7 @@ jobs:
 
       - name: Nuclei scan (bezpecne tagy, bez intruzivnych sablon)
         continue-on-error: true
+        timeout-minutes: 45
         run: |
           if command -v nuclei >/dev/null 2>&1; then
             # nuclei sa pokusi o kazdy -u cielene; ak jeden zlyha/resetne spojenie,
