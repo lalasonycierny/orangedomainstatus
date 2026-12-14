@@ -160,7 +160,7 @@ jobs:
             echo "Bez zmien."
           else
             git commit -m "WebSec scan (ZAP baseline + Nuclei) $(date -u +%F)"
-            git pull --rebase origin main
+            git pull --rebase --autostash origin main
             git push
           fi
 
@@ -253,6 +253,6 @@ jobs:
             echo "Bez zmien."
           else
             git commit -m "WebSec ZAP Full Scan (active) $(date -u +%F)"
-            git pull --rebase origin main
+            git pull --rebase --autostash origin main
             git push
           fi
