@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Kazdy cielovy host sa skenuje SAMOSTATNE, pretoze jeden moze sediet za inym
       # CDN uzlom/IP a resetovat spojenie, zatial co iny moze fungovat normalne.
@@ -170,7 +170,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Oprava prav pre ZAP docker volume
         run: sudo chmod -R 777 "$GITHUB_WORKSPACE"
