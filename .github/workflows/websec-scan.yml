@@ -28,9 +28,9 @@ on:
 permissions:
   contents: write
   
-  concurrency:
-    group: daily-scan
-    cancel-in-progress: false
+concurrency:
+  group: daily-scan
+  cancel-in-progress: false
 
 jobs:
   baseline_and_nuclei:
