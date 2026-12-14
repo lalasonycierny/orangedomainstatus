@@ -27,6 +27,10 @@ on:
 
 permissions:
   contents: write
+  
+  concurrency:
+    group: daily-scan
+    cancel-in-progress: false
 
 jobs:
   baseline_and_nuclei:
@@ -105,7 +109,7 @@ jobs:
               -jsonl -o nuclei-report.jsonl \
               -rate-limit 20 -timeout 10
           else
-            echo "[]" > nuclei-report.jsonl
+            : > nuclei-report.jsonl
           fi
 
       - name: Uloz surove reporty ako artifact (aj pri zlyhani)
@@ -146,6 +150,7 @@ jobs:
         run: python scan.py
 
       - name: Commit results
+      if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -154,6 +159,7 @@ jobs:
             echo "Bez zmien."
           else
             git commit -m "WebSec scan (ZAP baseline + Nuclei) $(date -u +%F)"
+            git pull --rebase origin main
             git push
           fi
 
@@ -237,6 +243,7 @@ jobs:
         run: python scan.py
 
       - name: Commit results
+      if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -245,5 +252,6 @@ jobs:
             echo "Bez zmien."
           else
             git commit -m "WebSec ZAP Full Scan (active) $(date -u +%F)"
+            git pull --rebase origin main
             git push
           fi
