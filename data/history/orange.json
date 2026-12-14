@@ -165,23 +165,13 @@
  },
  "accessmanagement.orange.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "accessmanagement.orange.sk",
-   "apis.ocp.orange.sk",
    "apis.orange.sk",
    "auth.orange.sk",
-   "b2b-cm-be.ocp.orange.sk",
-   "biznisportal.orange.sk",
-   "ec2.ocp.orange.sk",
-   "hello-admin.ocp.orange.sk",
-   "hello.orange.sk",
-   "merchcontrol.orange.sk",
-   "openly.orange.sk",
-   "otvorene.orange.sk",
-   "talk.orange.sk",
-   "wifilp.ocp.orange.sk"
+   "biznisportal.orange.sk"
   ],
   "snapshots": [
    {
@@ -318,7 +308,7 @@
  },
  "acd-orange.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "acd-orange.orange.sk"
@@ -344,7 +334,7 @@
  },
  "adminchat.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "adminchat.orange.sk"
@@ -370,7 +360,7 @@
  },
  "adns1.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "adns1.orange.sk"
@@ -396,7 +386,7 @@
  },
  "adns2.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "adns2.orange.sk"
@@ -422,7 +412,7 @@
  },
  "aes-test.orange.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "aes-test.orange.sk"
@@ -450,7 +440,7 @@
  },
  "aes.orange.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "aes.orange.sk"
@@ -550,7 +540,7 @@
  },
  "anonym01-stage.orange.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "anonym01-stage.orange.sk"
@@ -576,12 +566,10 @@
  },
  "antilix.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
-   "antilix.orange.sk",
-   "mail.predajca.orange.sk",
-   "sts.predajca.orange.sk"
+   "antilix.orange.sk"
   ],
   "snapshots": [
    {
@@ -608,7 +596,7 @@
  },
  "api.orange.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "api.orange.sk"
@@ -736,8 +724,8 @@
  },
  "apist.orange.sk": {
   "first_seen": "2026-11-04T12:22:47+00:00",
-  "last_seen": "2026-12-12T18:26:16+00:00",
-  "missed": 3,
+  "last_seen": "2026-12-14T19:27:41+00:00",
+  "missed": 0,
   "names": [
    "apist.orange.sk"
   ],
@@ -762,7 +750,7 @@
  },
  "apit.orange.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "apit.orange.sk"
@@ -1456,11 +1444,10 @@
  },
  "autodiscover.orange.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
-   "autodiscover.orange.sk",
-   "owa.orange.sk"
+   "autodiscover.orange.sk"
   ],
   "snapshots": [
    {
@@ -1579,7 +1566,7 @@
  },
  "av.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "av.orange.sk"
@@ -1727,8 +1714,8 @@
  },
  "backup.orange.sk": {
   "first_seen": "2026-11-04T12:22:47+00:00",
-  "last_seen": "2026-12-12T18:26:16+00:00",
-  "missed": 3,
+  "last_seen": "2026-12-14T19:27:41+00:00",
+  "missed": 0,
   "names": [
    "backup.orange.sk"
   ],
@@ -1756,7 +1743,7 @@
  },
  "bart.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "bart.orange.sk"
@@ -1808,18 +1795,10 @@
  },
  "beta.orange.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
-   "beta.orange.sk",
-   "chat.orange.sk",
-   "m.beta.orange.sk",
-   "m.orange.sk",
-   "nonstop.orange.sk",
-   "orange.sk",
-   "search.orange.sk",
-   "sport.orange.sk",
-   "www.orange.sk"
+   "beta.orange.sk"
   ],
   "snapshots": [
    {
@@ -2465,20 +2444,37 @@
      80,
      443
     ]
+   },
+   {
+    "counts": {
+     "critical": 0,
+     "high": 0,
+     "low": 0,
+     "medium": 0,
+     "unknown": 0
+    },
+    "cve_count": 0,
+    "cve_ids": [],
+    "date": "2026-12-14T19:27:41+00:00",
+    "kev_count": 0,
+    "max_cvss": null,
+    "max_severity": "none",
+    "ports": [
+     80,
+     443
+    ]
    }
   ]
  },
  "biznis.orange.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "biznis.orange.sk",
-   "login.orange.sk",
    "obm.biznis.orange.sk",
    "uam.biznis.orange.sk",
-   "web-bff.biznis.orange.sk",
-   "websheet-apple.orange.sk"
+   "web-bff.biznis.orange.sk"
   ],
   "snapshots": [
    {
@@ -2504,7 +2500,7 @@
  },
  "blackberry.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "blackberry.orange.sk",
@@ -2531,7 +2527,7 @@
  },
  "bloom-api.orange.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "bloom-api.orange.sk"
@@ -2560,7 +2556,7 @@
  },
  "bloom-cdn.orange.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "bloom-cdn.orange.sk"
@@ -3191,7 +3187,7 @@
  },
  "ciscodm.bwks.orange.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ciscodm.bwks.orange.sk"
@@ -3275,7 +3271,7 @@
  },
  "ciscotestdm.bwks.orange.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ciscotestdm.bwks.orange.sk"
@@ -14361,7 +14357,7 @@
  },
  "ns1.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ns1.orange.sk"
@@ -14389,7 +14385,7 @@
  },
  "ns2.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ns2.orange.sk"
@@ -14503,7 +14499,7 @@
  },
  "ntv-st01-vod01.bts10.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ntv-st01-vod01.bts10.orange.sk"
@@ -14589,7 +14585,7 @@
  },
  "ntv-st01-vod02.bts10.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ntv-st01-vod02.bts10.orange.sk"
@@ -14638,7 +14634,7 @@
  },
  "ntv-st02-vod01.bts10.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ntv-st02-vod01.bts10.orange.sk"
@@ -14666,7 +14662,7 @@
  },
  "ntv-st02-vod02.bts10.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ntv-st02-vod02.bts10.orange.sk"
@@ -14695,7 +14691,7 @@
  },
  "ntv-st03-vod01.bts10.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ntv-st03-vod01.bts10.orange.sk"
@@ -14723,7 +14719,7 @@
  },
  "ntv-st03-vod02.bts10.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ntv-st03-vod02.bts10.orange.sk"
@@ -14791,7 +14787,7 @@
  },
  "ntv-st04-vod01.bts10.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ntv-st04-vod01.bts10.orange.sk"
@@ -14819,7 +14815,7 @@
  },
  "ntv-st04-vod02.bts10.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ntv-st04-vod02.bts10.orange.sk"
@@ -14868,7 +14864,7 @@
  },
  "ntv-st05-vod01.bts10.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ntv-st05-vod01.bts10.orange.sk"
@@ -14896,7 +14892,7 @@
  },
  "ntv-st05-vod02.bts10.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ntv-st05-vod02.bts10.orange.sk"
@@ -14945,7 +14941,7 @@
  },
  "ntv-st06-vod01.bts10.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ntv-st06-vod01.bts10.orange.sk"
@@ -15014,7 +15010,7 @@
  },
  "ntv-st06-vod02.bts10.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ntv-st06-vod02.bts10.orange.sk"
@@ -15063,7 +15059,7 @@
  },
  "ntv-st17-vod01.bts10.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ntv-st17-vod01.bts10.orange.sk"
@@ -15091,7 +15087,7 @@
  },
  "ntv-st17-vod02.bts10.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ntv-st17-vod02.bts10.orange.sk"
@@ -15117,7 +15113,7 @@
  },
  "ntv-st18-vod01.bts10.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ntv-st18-vod01.bts10.orange.sk"
@@ -15145,7 +15141,7 @@
  },
  "ntv-st18-vod02.bts10.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ntv-st18-vod02.bts10.orange.sk"
@@ -15171,7 +15167,7 @@
  },
  "ntv-st19-vod01.bts10.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ntv-st19-vod01.bts10.orange.sk"
@@ -15199,7 +15195,7 @@
  },
  "ntv-st19-vod02.bts10.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ntv-st19-vod02.bts10.orange.sk"
@@ -15225,7 +15221,7 @@
  },
  "ntv-st20-vod01.bts10.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ntv-st20-vod01.bts10.orange.sk"
@@ -15348,7 +15344,7 @@
  },
  "ntv-st20-vod02.bts10.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "ntv-st20-vod02.bts10.orange.sk"
@@ -16497,7 +16493,7 @@
  },
  "smtp01.orange.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "smtp01.orange.sk"
@@ -16525,7 +16521,7 @@
  },
  "smtp02.orange.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "smtp02.orange.sk"
@@ -17262,7 +17258,7 @@
  },
  "tdns1.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "tdns1.orange.sk"
@@ -17290,7 +17286,7 @@
  },
  "tdns2.orange.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T17:00:37+00:00",
+  "last_seen": "2026-12-14T19:27:41+00:00",
   "missed": 0,
   "names": [
    "tdns2.orange.sk"
