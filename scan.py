@@ -39,6 +39,9 @@ Premenne prostredia:
   MAX_IPS             limit IP z prefixov na firmu     (default: 500)
   DISAPPEAR_AFTER_RUNS po kolkych po sebe iducich behoch bez najdenia sa host
                        povazuje za zmiznuty (default 3)
+  CRT_DEGRADED_RESET_AFTER po kolkych po sebe iducich degradovanych crt.sh
+                       behoch sa baseline resetuje a prijme sa novy (nizsi)
+                       stav (default 3, pozri data/crt_state.json nizsie)
   INTERNETDB_MAX_NEW   max. novych InternetDB dopytov za cely beh (default 800). Vysledky sa
                        cachuju 7 dni v data/internetdb_cache.json, zvysok dobehne v dalsich behoch
   INTERNETDB_MIN_INTERVAL minimalny odstup medzi InternetDB dopytmi v sekundach (default 0.5)
@@ -149,6 +152,7 @@ priznak je len True/False/None (neprezradzuje IP), preto je viditelny
 v OBOCH rezimoch (summary aj full).
 """
 import argparse
+import copy
 import ipaddress
 import json
 import os
@@ -178,6 +182,19 @@ MAX_SNAPSHOTS = 50
 DISAPPEARED_KEEP_DAYS = 60
 DISAPPEARED_LIST_MAX = 500  # predtym 50 - tvrdy strop skresloval pocet zmiznutych
 DISAPPEAR_AFTER_RUNS = max(1, int(os.environ.get("DISAPPEAR_AFTER_RUNS") or 3))
+# Stav crt.sh ochrany (baseline + pocet po sebe iducich degradovanych behov)
+# per firma/domenu. Baseline su mena z POSLEDNEHO NEDEGRADOVANEHO crt.sh behu,
+# NIE union celej historie (ta rastie donekonecna a prah 50 % voci nej by
+# casom vyvolaval false-degraded aj pri zdravom crt.sh) a NIE mena primergovane
+# v degradovanom behu (tie by sa zapisali do vystupu, nabuduce tvorili baseline
+# a zombie hosty by nikdy nezmizli). Ak crt.sh vrati <50 % baseline, mena sa
+# pre tento beh primerguju, ale baseline sa NEMENI a zvysi sa streak; po
+# CRT_DEGRADED_RESET_AFTER po sebe iducich degradovanych behoch (a neprazdnom
+# vysledku) sa novy nizsi stav prijme ako nova baseline - trvalo zmiznute
+# hosty tak nakoniec zmiznu, jednorazovy vypadok ich vsak nezmaze. Rovnaky
+# streak princip plati pre stale vetvu v main() (stale_streak vo vystupe).
+CRT_STATE_FILE = Path("data/crt_state.json")
+CRT_DEGRADED_RESET_AFTER = max(1, int(os.environ.get("CRT_DEGRADED_RESET_AFTER") or 3))
 HOST_PRIORITY_RE = re.compile(r"^\d+\s+")  # MX zaznamy z DNSDumpster: "10 smtp01.orange.sk"
 INTERNETDB_CACHE_FILE = Path("data/internetdb_cache.json")
 INTERNETDB_TTL = timedelta(days=7)
@@ -195,8 +212,11 @@ def now_iso():
 
 
 def clean_host(name):
-    """Odstrani prefix priority z MX zaznamov ("10 smtp01.orange.sk" -> "smtp01.orange.sk")."""
-    return HOST_PRIORITY_RE.sub("", (name or "").strip()).strip()
+    """Odstrani prefix priority z MX zaznamov ("10 smtp01.orange.sk" -> "smtp01.orange.sk").
+    Nestringove vstupy (poskodena historia/vystup) vratia "" namiesto padu."""
+    if not isinstance(name, str):
+        return ""
+    return HOST_PRIORITY_RE.sub("", name.strip()).strip()
 
 
 def http_json(url, timeout=60, retries=3, headers=None):
@@ -236,7 +256,9 @@ def severity(cvss):
 
 
 def short(text, n=300):
-    t = " ".join((text or "").split())
+    if not isinstance(text, str):
+        return ""
+    t = " ".join(text.split())
     if len(t) <= n:
         return t
     return t[:n].rsplit(" ", 1)[0] + "…"
@@ -371,11 +393,19 @@ def apply_range_history(cid, rows):
     boli announced a teraz uz nie su (zmiznute/reassignovane rozsahy)."""
     path = RANGE_HISTORY_DIR / f"{cid}.json"
     hist = load_json(path, {})
+    if not isinstance(hist, dict):
+        hist = {}
     seen = set()
     for row in rows:
         key = row["cidr"]
         seen.add(key)
-        entry = hist.setdefault(key, {"first_seen": now_iso(), "last_seen": None, "snapshots": []})
+        if not isinstance(hist.get(key), dict):
+            hist[key] = {"first_seen": now_iso(), "last_seen": None, "snapshots": []}
+        entry = hist[key]
+        entry.setdefault("first_seen", now_iso())
+        if not isinstance(entry.get("snapshots"), list):
+            entry["snapshots"] = []
+        entry["snapshots"] = [snap for snap in entry["snapshots"] if isinstance(snap, dict)]
         entry["last_seen"] = now_iso()
         prev = entry["snapshots"][-1] if entry["snapshots"] else None
         cur = range_snapshot(row)
@@ -390,7 +420,7 @@ def apply_range_history(cid, rows):
     cutoff = datetime.now(timezone.utc) - timedelta(days=RANGE_DISAPPEARED_KEEP_DAYS)
     disappeared = []
     for key, entry in hist.items():
-        if key in seen:
+        if key in seen or not isinstance(entry, dict):
             continue
         try:
             last_seen = datetime.fromisoformat(entry["last_seen"])
@@ -398,7 +428,8 @@ def apply_range_history(cid, rows):
             continue
         if last_seen < cutoff:
             continue
-        last_snap = entry["snapshots"][-1] if entry["snapshots"] else {}
+        snaps = entry["snapshots"] if isinstance(entry.get("snapshots"), list) else []
+        last_snap = snaps[-1] if snaps and isinstance(snaps[-1], dict) else {}
         disappeared.append({"cidr": key, "first_seen": entry.get("first_seen"),
                             "last_seen": entry.get("last_seen"),
                             "last_classification": last_snap.get("classification", "unknown")})
@@ -633,8 +664,10 @@ def get_subdomains(domain):
     url = "https://crt.sh/?q=" + urllib.parse.quote("%." + domain) + "&output=json"
     data = http_json(url, timeout=120, retries=4) or []
     names = set()
-    for entry in data:
-        for n in entry.get("name_value", "").splitlines():
+    for entry in data if isinstance(data, list) else []:
+        if not isinstance(entry, dict) or not isinstance(entry.get("name_value"), str):
+            continue
+        for n in entry["name_value"].splitlines():
             n = n.strip().lower().lstrip("*.")
             if n == domain or n.endswith("." + domain):
                 names.add(n)
@@ -927,10 +960,20 @@ def parse_zap_report(path):
 
 
 def parse_nuclei_report(path):
-    """Nuclei JSONL (`nuclei -jsonl`): jeden JSON objekt na riadok, s poľami
+    """Nuclei JSONL (`nuclei -jsonl`): jeden JSON objekt na riadok, s polami
     'host', 'template-id' a 'info' (name/severity/description/classification).
-    Vrati {hostname(lower): [finding, ...]}."""
+    Vrati {hostname(lower): [finding, ...]}.
+
+    Typove kontroly (report je externy vstup, nemusi mat ocakavany tvar):
+    - host/matched-at: len str; pritomny nestringovy host riadok preskoci
+      (matched-at sa pouzije len ked host chyba/je prazdny string),
+    - classification.cve-id: list/tuple (beru sa len stringove polozky) alebo
+      samotny str (jeden identifikator - NIE jeho prvy znak); ine typy
+      (cislo, dict, ...) sa ignoruju a pouzije sa NUCLEI-<template-id>,
+    - severity/description/name: len str, inak default.
+    Preskocene/neplatne riadky sa pocitaju a na konci zaloguju."""
     out = {}
+    skipped = 0
     try:
         lines = Path(path).read_text(encoding="utf-8").splitlines()
     except OSError as e:
@@ -943,31 +986,50 @@ def parse_nuclei_report(path):
         try:
             rec = json.loads(line)
         except json.JSONDecodeError:
+            skipped += 1
             continue
         if not isinstance(rec, dict):
             # napr. "[]" z fallbacku vo workflow, ked sa nuclei nenainstaluje
+            skipped += 1
             continue
-        raw_host = rec.get("host") or rec.get("matched-at") or ""
+        raw_host = rec.get("host")
+        if raw_host is None or raw_host == "":
+            raw_host = rec.get("matched-at")
+        if not isinstance(raw_host, str) or not raw_host.strip():
+            skipped += 1
+            continue
         host = (urllib.parse.urlparse(raw_host).hostname or raw_host).lower().strip("/")
         if not host:
+            skipped += 1
             continue
         info = rec.get("info") if isinstance(rec.get("info"), dict) else {}
         classification = info.get("classification") if isinstance(info.get("classification"), dict) else {}
-        cve_ids = classification.get("cve-id") or []
-        cid = cve_ids[0].upper() if cve_ids and CVE_ID_RE.fullmatch(str(cve_ids[0]).upper()) else \
+        raw_cve_ids = classification.get("cve-id")
+        if isinstance(raw_cve_ids, str):
+            cve_candidates = [raw_cve_ids]
+        elif isinstance(raw_cve_ids, (list, tuple)):
+            cve_candidates = [c for c in raw_cve_ids if isinstance(c, str)]
+        else:
+            cve_candidates = []  # cislo/dict/None/... - ignoruj, nie je to identifikator
+        cid = next((c.strip().upper() for c in cve_candidates
+                    if CVE_ID_RE.fullmatch(c.strip().upper())), None) or \
             "NUCLEI-" + str(rec.get("template-id", "?"))
-        sev = (info.get("severity") or "unknown").lower()
+        raw_sev = info.get("severity")
+        sev = raw_sev.lower() if isinstance(raw_sev, str) else "unknown"
         sev = "unknown" if sev in ("info", "informational", "") else sev
         if sev not in SEV_ORDER:
             sev = "unknown"
         cvss = classification.get("cvss-score")
-        cvss = cvss if isinstance(cvss, (int, float)) else None
+        cvss = cvss if isinstance(cvss, (int, float)) and not isinstance(cvss, bool) else None
         finding = {
             "id": cid, "cvss": cvss, "severity": sev if cvss is None else severity(cvss),
             "kev": False, "summary": short(info.get("description") or info.get("name", "")),
             "source": "Nuclei",
         }
         out.setdefault(host, []).append(finding)
+    if skipped:
+        print(f"[!] Nuclei report {path}: preskocenych {skipped} neplatnych riadkov "
+              f"(neplatny JSON / nie objekt / chybajuci ci nestringovy host)", file=sys.stderr)
     return out
 
 
@@ -1063,18 +1125,23 @@ def record_websec_history(target_hosts, zap_reached, finding_counts):
     streakom po sebe iducich zlyhani, aby bolo vidno opakovane problematicke
     hosty (presne situacia s orange.sk vs www.orange.sk)."""
     hist = load_json(WEBSEC_HISTORY_FILE, {})
+    if not isinstance(hist, dict):
+        hist = {}
     summary = {}
     for host in target_hosts:
         host = host.strip().lower()
         if not host:
             continue
-        entry = hist.setdefault(host, {"history": []})
+        if not isinstance(hist.get(host), dict) or not isinstance(hist[host].get("history"), list):
+            hist[host] = {"history": []}
+        entry = hist[host]
+        entry["history"] = [snap for snap in entry["history"] if isinstance(snap, dict)]
         status = "ok" if host in zap_reached else "failed"
         entry["history"].append({"date": now_iso(), "status": status, "findings": finding_counts.get(host, 0)})
         entry["history"] = entry["history"][-MAX_WEBSEC_SNAPSHOTS:]
         streak = 0
         for snap in reversed(entry["history"]):
-            if snap["status"] == "failed":
+            if snap.get("status") == "failed":
                 streak += 1
             else:
                 break
@@ -1106,6 +1173,56 @@ def merge_cves(shodan_cves, extra_cves):
     return list(by_id.values())
 
 
+# ---------- crt.sh baseline (anti-zombie, pozri CRT_STATE_FILE vyssie) ----------
+def _names_for_domain(names, domain):
+    """Z lubovolneho vstupu vyber stringove mena patriace domene (guard typov)."""
+    out = set()
+    if not isinstance(names, (list, tuple, set)):
+        return out
+    for n in names:
+        n = clean_host(n).lower()
+        if n and (n == domain or n.endswith("." + domain)):
+            out.add(n)
+    return out
+
+
+def _baseline_from_previous_output(company_id, domain):
+    """Baseline len z posledneho vystupu (docs/data/assets.json), nie z historie.
+    Pouziva sa len pri prvom behu po nasadeni crt_state (chybajuci stav)."""
+    prev_data = load_json(OUT_FILE, {})
+    if not isinstance(prev_data, dict):
+        return set()
+    for pc in prev_data.get("companies", []) if isinstance(prev_data.get("companies"), list) else []:
+        if not isinstance(pc, dict) or pc.get("id") != company_id:
+            continue
+        names = set()
+        for a in pc.get("assets", []) if isinstance(pc.get("assets"), list) else []:
+            if isinstance(a, dict):
+                names |= _names_for_domain(a.get("names"), domain)
+        return names
+    return set()
+
+
+def _baseline_from_history(company_id, domain):
+    """Nudzovy fallback len ked chyba aj crt_state aj predosly vystup.
+    Historia je union vsetkych kedy videnych hostov, preto sa ako baseline
+    pouzije nanajvys raz - hned sa ulozi do crt_state a streak/reset ju
+    v dalsich behoch nahradi skutocnym stavom."""
+    hist = load_json(HISTORY_DIR / f"{company_id}.json", {})
+    names = set()
+    if not isinstance(hist, dict):
+        return names
+    for e in hist.values():
+        if isinstance(e, dict):  # poskodeny zaznam (nie dict / names nie list) preskoc
+            names |= _names_for_domain(e.get("names"), domain)
+    return names
+
+
+def _load_crt_state():
+    state = load_json(CRT_STATE_FILE, {})
+    return state if isinstance(state, dict) else {}
+
+
 # ---------- zber pre jednu firmu ----------
 def collect(company, args, memo, dns_merge=None):
     """dns_merge: {domena: [normalizovane DNS zaznamy s poľom 'ips']} - hosty najdene cez
@@ -1123,6 +1240,11 @@ def collect(company, args, memo, dns_merge=None):
 
     host_ips = {}
     degraded = False
+    cid = str(company.get("id") or "unknown")
+    crt_state = _load_crt_state()
+    comp_state = crt_state.get(cid)
+    if not isinstance(comp_state, dict):
+        comp_state = {}
     for d in company.get("domains", []):
         try:
             subs = get_subdomains(d)
@@ -1131,36 +1253,52 @@ def collect(company, args, memo, dns_merge=None):
             subs = []
         print(f"    crt.sh {d}: {len(subs)} subdomen")
         # crt.sh vie vratit ciastocny vysledok (429/pretazenie) - ak pocet
-        # prudko klesol oproti predoslemu behu, dopln zname hosty z neho,
-        # inak stranka ukaze len zlomok (napr. 49 namiesto 216).
-        prev_names = set()
-        hist = load_json(HISTORY_DIR / f"{company.get('id')}.json", {})
-        for e in hist.values():
-            for n in e.get("names", []):
-                n = clean_host(n).lower()
-                if n == d or n.endswith("." + d):
-                    prev_names.add(n)
-        prev_data = load_json(OUT_FILE, {})
-        for pc in prev_data.get("companies", []):
-            if pc.get("id") == company.get("id"):
-                for a in pc.get("assets", []):
-                    for n in a.get("names", []):
-                        n = clean_host(n).lower()
-                        if n == d or n.endswith("." + d):
-                            prev_names.add(n)
-        if prev_names and len(subs) < 0.5 * len(prev_names):
-            print(f"[!] crt.sh {d}: len {len(subs)} oproti {len(prev_names)} znamym "
-                  f"hostom - degradovany beh, doplnam z predosleho behu", file=sys.stderr)
-            subs = sorted(set(subs) | prev_names)
+        # prudko klesol oproti baseline z posledneho NEDEGRADOVANEHO behu
+        # (data/crt_state.json; pri prvom behu fallback na posledny vystup,
+        # az potom na historiu), dopln baseline mena len pre tento beh,
+        # inak stranka ukaze len zlomok (napr. 49 namiesto 216). Baseline
+        # sa pri degradovanom behu NEMENI (primergovane mena sa nestanu
+        # potvrdenymi - ziadne zombie hosty) a po CRT_DEGRADED_RESET_AFTER
+        # po sebe iducich degradovanych behoch sa novy stav prijme.
+        entry = comp_state.get(d)
+        if isinstance(entry, dict) and isinstance(entry.get("baseline"), list):
+            baseline = _names_for_domain(entry["baseline"], d)
+            streak = entry.get("degraded_streak")
+            streak = streak if isinstance(streak, int) and not isinstance(streak, bool) and streak > 0 else 0
+        else:
+            baseline = _baseline_from_previous_output(cid, d) or _baseline_from_history(cid, d)
+            streak = 0
+        if baseline and len(subs) < 0.5 * len(baseline):
+            streak += 1
+            if streak >= CRT_DEGRADED_RESET_AFTER and subs:
+                print(f"[!] crt.sh {d}: {streak} degradovanych behov po sebe - resetujem "
+                      f"baseline z {len(baseline)} na {len(subs)} mien (prijimam novy stav; "
+                      f"chybajuce hosty zacnu pocitat zmiznutie)", file=sys.stderr)
+                baseline, streak = set(subs), 0
+            else:
+                print(f"[!] crt.sh {d}: len {len(subs)} oproti baseline {len(baseline)} "
+                      f"hostom - degradovany beh {streak}/{CRT_DEGRADED_RESET_AFTER}, "
+                      f"doplnam baseline len pre tento beh (baseline sa nemeni)", file=sys.stderr)
+                subs = sorted(set(subs) | baseline)
+                degraded = True
+        elif not subs:
             degraded = True
-        if not subs:
-            degraded = True
+            streak = streak + 1 if baseline else streak
             print(f"[!] crt.sh {d}: 0 subdomen - beh sa povazuje za degradovany, "
                   f"hosty sa v nom nebudu oznacovat ako zmiznute", file=sys.stderr)
+        else:
+            baseline, streak = set(subs), 0  # zdravy beh = nova potvrdena baseline
+        comp_state[d] = {"baseline": sorted(baseline), "degraded_streak": streak,
+                         "updated": now_iso()}
         with ThreadPoolExecutor(args.threads) as ex:
             for host, ips in ex.map(resolve, subs):
                 for ip in ips:
                     host_ips.setdefault(ip, set()).add(host)
+    crt_state[cid] = comp_state
+    try:
+        save_json(CRT_STATE_FILE, crt_state)
+    except OSError as e:
+        print(f"[!] crt_state: nepodarilo sa ulozit {CRT_STATE_FILE}: {e}", file=sys.stderr)
 
     dns_added = 0
     for d in company.get("domains", []):
@@ -1318,15 +1456,19 @@ def apply_history(cid, assets, mode, degraded=False):
     mena, aby sa host nerozdelil na "zmiznuty" + "novy"."""
     path = HISTORY_DIR / f"{cid}.json"
     hist = load_json(path, {})
+    if not isinstance(hist, dict):
+        hist = {}
     current_keys = {asset_key(a) for a in assets}
 
     # index meno -> kluc, len z OSIERELYCH zaznamov (kluc, ktory v tomto behu nie je pouzity)
     name_index = {}
     for k, e in hist.items():
-        if k in current_keys:
+        if k in current_keys or not isinstance(e, dict):
             continue
-        for n in (e.get("names") or [k]):
-            name_index.setdefault(clean_host(n), k)
+        names = e.get("names") if isinstance(e.get("names"), list) else [k]
+        for n in names:
+            if clean_host(n):
+                name_index.setdefault(clean_host(n), k)
 
     seen_keys = set()
     for asset in assets:
@@ -1337,8 +1479,14 @@ def apply_history(cid, assets, mode, degraded=False):
                 if old and old in hist and old != key:
                     hist[key] = hist.pop(old)
                     break
-        entry = hist.setdefault(key, {"first_seen": now_iso(), "last_seen": None,
-                                      "names": asset["names"], "snapshots": []})
+        if not isinstance(hist.get(key), dict):  # poskodeny zaznam nahrad cistym
+            hist[key] = {"first_seen": now_iso(), "last_seen": None,
+                         "names": asset["names"], "snapshots": []}
+        entry = hist[key]
+        entry.setdefault("first_seen", now_iso())
+        if not isinstance(entry.get("snapshots"), list):
+            entry["snapshots"] = []
+        entry["snapshots"] = [snap for snap in entry["snapshots"] if isinstance(snap, dict)]
         seen_keys.add(key)
         entry["names"] = asset["names"]
         entry["last_seen"] = now_iso()
@@ -1360,11 +1508,14 @@ def apply_history(cid, assets, mode, degraded=False):
     cutoff = datetime.now(timezone.utc) - timedelta(days=DISAPPEARED_KEEP_DAYS)
     disappeared, pending = [], 0
     for key, entry in hist.items():
-        if key in seen_keys:
+        if key in seen_keys or not isinstance(entry, dict):
             continue
+        missed = entry.get("missed")
+        missed = missed if isinstance(missed, int) and not isinstance(missed, bool) and missed > 0 else 0
         if not degraded:
-            entry["missed"] = entry.get("missed", 0) + 1
-        if entry.get("missed", 0) < DISAPPEAR_AFTER_RUNS:
+            missed += 1
+        entry["missed"] = missed
+        if missed < DISAPPEAR_AFTER_RUNS:
             pending += 1
             continue
         try:
@@ -1373,9 +1524,12 @@ def apply_history(cid, assets, mode, degraded=False):
             continue
         if last_seen < cutoff:
             continue
-        last_snap = entry["snapshots"][-1] if entry["snapshots"] else {}
+        snaps = entry["snapshots"] if isinstance(entry.get("snapshots"), list) else []
+        last_snap = snaps[-1] if snaps and isinstance(snaps[-1], dict) else {}
+        names = [n for n in entry["names"] if isinstance(n, str)] \
+            if isinstance(entry.get("names"), list) else []
         disappeared.append({
-            "names": entry.get("names", [key]),
+            "names": names or [key],
             "first_seen": entry.get("first_seen"),
             "last_seen": entry.get("last_seen"),
             "last_severity": last_snap.get("max_severity", "unknown"),
@@ -1471,9 +1625,44 @@ def fetch_all_dns(companies, api_key, previous_dns):
 def load_previous(mode):
     """Predosle data firiem - pouzijeme ich len ak boli zapisane v rovnakom rezime."""
     d = load_json(OUT_FILE, {})
-    if d.get("mode") == mode:
-        return {c["id"]: c for c in d.get("companies", [])}
+    if isinstance(d, dict) and d.get("mode") == mode and isinstance(d.get("companies"), list):
+        return {c["id"]: c for c in d["companies"] if isinstance(c, dict) and c.get("id")}
     return {}
+
+
+def _merge_fresh_critical(old, assets):
+    """Do stale (predoslych) dat primerguje cerstve kriticke/vysoke nalezy,
+    aby stale vetva v main() nezahodila nove zavazne zistenia len preto, ze
+    celkovy pocet assetov klesol. Novy host sa prida; znamy host sa prepise
+    cerstvymi udajmi (historia/first_seen zo starych dat sa zachova), ak je
+    cerstva kritickost vyssia alebo pribudli CVE. Vrati pocet zachovanych."""
+    old_assets = old.get("assets") if isinstance(old.get("assets"), list) else []
+    by_name = {}
+    for a in old_assets:
+        if isinstance(a, dict) and isinstance(a.get("names"), list):
+            for n in a["names"]:
+                if isinstance(n, str):
+                    by_name.setdefault(n.lower(), a)
+    preserved = 0
+    for a in assets:
+        if a.get("max_severity") not in ("critical", "high"):
+            continue
+        names = [n for n in a.get("names", []) if isinstance(n, str)] \
+            if isinstance(a.get("names"), list) else []
+        match = next((by_name[n.lower()] for n in names if n.lower() in by_name), None)
+        if match is None:
+            old_assets.append(a)
+            preserved += 1
+        elif (SEV_ORDER.index(a["max_severity"]) <
+              SEV_ORDER.index(match.get("max_severity") if match.get("max_severity") in SEV_ORDER else "none")
+              or (isinstance(a.get("cve_count"), int) and isinstance(match.get("cve_count"), int)
+                  and a["cve_count"] > match["cve_count"])):
+            merged = {**match, **a}  # cerstve polia vyhraju, historia zo stareho ostava
+            match.clear()
+            match.update(merged)
+            preserved += 1
+    old["assets"] = old_assets
+    return preserved
 
 
 def main():
@@ -1527,15 +1716,37 @@ def main():
         got = collected.get(c["id"])
         if got and (got[0] or got[2]):
             assets = build_assets(got[2], got[0], got[1], cache, args.mode, leakix_map, websec_map, websec_overrides)
-            prev_assets = len(previous.get(c["id"], {}).get("assets", []))
+            prev_entry = previous.get(c["id"], {})
+            prev_assets = len(prev_entry["assets"]) if isinstance(prev_entry.get("assets"), list) else 0
+            stale_streak = prev_entry.get("stale_streak")
+            stale_streak = stale_streak if isinstance(stale_streak, int) \
+                and not isinstance(stale_streak, bool) and stale_streak > 0 else 0
+            accept_reset = False
             if prev_assets > 20 and len(assets) < 0.5 * prev_assets:
-                old = previous[c["id"]]
-                old["stale"] = True
-                out_companies.append(old)
-                print(f"[!] {c['id']}: len {len(assets)} assetov oproti {prev_assets} "
-                      f"predoslym - ponechavam predosle data (stale)", file=sys.stderr)
-                continue
-            disappeared = apply_history(c["id"], assets, args.mode, degraded=got[3])
+                if stale_streak + 1 >= CRT_DEGRADED_RESET_AFTER and assets:
+                    # Rovnaky anti-zombie reset ako pri crt.sh: po N stale
+                    # behoch po sebe prijmi novy (nizsi) stav, inak by stare
+                    # data ostali navzdy. degraded=True nizsie zabrani tomu,
+                    # aby tento beh hromadne oznacil hosty za zmiznute.
+                    accept_reset = True
+                    print(f"[!] {c['id']}: {stale_streak + 1} stale behov po sebe - "
+                          f"prijimam novy stav ({len(assets)} assetov oproti {prev_assets})",
+                          file=sys.stderr)
+                else:
+                    old = copy.deepcopy(previous[c["id"]])
+                    old["stale"] = True
+                    old["stale_streak"] = stale_streak + 1
+                    old["stale_checked"] = now_iso()
+                    old["fresh_assets_seen"] = len(assets)
+                    preserved = _merge_fresh_critical(old, assets)
+                    out_companies.append(old)
+                    print(f"[!] {c['id']}: len {len(assets)} assetov oproti {prev_assets} "
+                          f"predoslym - ponechavam predosle data (stale "
+                          f"{stale_streak + 1}/{CRT_DEGRADED_RESET_AFTER}), zachovanych "
+                          f"{preserved} cerstvych kritickych/vysokych nalezov", file=sys.stderr)
+                    continue
+            disappeared = apply_history(c["id"], assets, args.mode,
+                                        degraded=got[3] or accept_reset)
             assets.sort(key=lambda a: (SEV_ORDER.index(a["max_severity"]), -a["cve_count"],
                                        0 if a.get("changes") else 1,
                                        a["names"][0] if a["names"] else ""))
@@ -1543,7 +1754,8 @@ def main():
             changed_count = sum(1 for a in assets if a.get("changes") and not a.get("is_new"))
             out_companies.append({
                 **{k: c[k] for k in ("id", "name", "domains")},
-                "generated": now_iso(), "stale": False, "assets": assets,
+                "generated": now_iso(), "stale": False, "stale_streak": 0,
+                "crt_degraded": bool(got[3]), "assets": assets,
                 "disappeared": disappeared,
                 "changes_summary": {"new": new_count, "changed": changed_count,
                                     "disappeared": len(disappeared)},
@@ -1551,8 +1763,11 @@ def main():
             print(f"[+] {c['id']}: {len(assets)} assetov, novych {new_count}, "
                   f"zmenenych {changed_count}, zmiznutych {len(disappeared)}")
         elif c["id"] in previous:
-            old = previous[c["id"]]
+            old = copy.deepcopy(previous[c["id"]])
             old["stale"] = True
+            prev_streak = old.get("stale_streak")
+            old["stale_streak"] = (prev_streak if isinstance(prev_streak, int)
+                                   and not isinstance(prev_streak, bool) and prev_streak > 0 else 0) + 1
             out_companies.append(old)
             print(f"[!] {c['id']}: ziadne nove data, ponechavam predosle (stale)")
         else:
