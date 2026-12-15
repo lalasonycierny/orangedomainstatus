@@ -1130,6 +1130,23 @@ def collect(company, args, memo, dns_merge=None):
             print(f"[!] crt.sh {d}: {e}", file=sys.stderr)
             subs = []
         print(f"    crt.sh {d}: {len(subs)} subdomen")
+        # crt.sh vie vratit ciastocny vysledok (429/pretazenie) - ak pocet
+        # prudko klesol oproti predoslemu behu, dopln zname hosty z neho,
+        # inak stranka ukaze len zlomok (napr. 49 namiesto 216).
+        prev_names = set()
+        prev_data = load_json(OUT_FILE, {})
+        for pc in prev_data.get("companies", []):
+            if pc.get("id") == company.get("id"):
+                for a in pc.get("assets", []):
+                    for n in a.get("names", []):
+                        n = clean_host(n).lower()
+                        if n == d or n.endswith("." + d):
+                            prev_names.add(n)
+        if prev_names and len(subs) < 0.5 * len(prev_names):
+            print(f"[!] crt.sh {d}: len {len(subs)} oproti {len(prev_names)} znamym "
+                  f"hostom - degradovany beh, doplnam z predosleho behu", file=sys.stderr)
+            subs = sorted(set(subs) | prev_names)
+            degraded = True
         if not subs:
             degraded = True
             print(f"[!] crt.sh {d}: 0 subdomen - beh sa povazuje za degradovany, "
@@ -1504,6 +1521,14 @@ def main():
         got = collected.get(c["id"])
         if got and (got[0] or got[2]):
             assets = build_assets(got[2], got[0], got[1], cache, args.mode, leakix_map, websec_map, websec_overrides)
+            prev_assets = len(previous.get(c["id"], {}).get("assets", []))
+            if prev_assets > 20 and len(assets) < 0.5 * prev_assets:
+                old = previous[c["id"]]
+                old["stale"] = True
+                out_companies.append(old)
+                print(f"[!] {c['id']}: len {len(assets)} assetov oproti {prev_assets} "
+                      f"predoslym - ponechavam predosle data (stale)", file=sys.stderr)
+                continue
             disappeared = apply_history(c["id"], assets, args.mode, degraded=got[3])
             assets.sort(key=lambda a: (SEV_ORDER.index(a["max_severity"]), -a["cve_count"],
                                        0 if a.get("changes") else 1,
