@@ -132,6 +132,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-websec-cryptography
+          restore-keys: |
+            ${{ runner.os }}-pip-websec-
 
       - name: Install dependencies
         run: pip install --quiet cryptography
@@ -226,6 +232,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-websec-cryptography
+          restore-keys: |
+            ${{ runner.os }}-pip-websec-
 
       - name: Install dependencies
         run: pip install --quiet cryptography
