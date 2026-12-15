@@ -1,7 +1,7 @@
 {
  "0888.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "0888.o2.sk"
@@ -121,7 +121,7 @@
  },
  "17november.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "17november.o2.sk",
@@ -177,7 +177,7 @@
  },
  "400m.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "400m.o2.sk",
@@ -230,7 +230,7 @@
  "5dovsetkychsieti.o2.sk": {
   "first_seen": "2026-11-07T04:06:16+00:00",
   "last_seen": "2026-12-09T18:41:04+00:00",
-  "missed": 7,
+  "missed": 8,
   "names": [
    "5dovsetkychsieti.o2.sk",
    "aplikacie.o2.sk",
@@ -265,7 +265,7 @@
  },
  "api-exponea.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "api-exponea.o2.sk"
@@ -294,7 +294,7 @@
  },
  "api.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "api.o2.sk"
@@ -322,7 +322,7 @@
  },
  "app.langfusedev.azure.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "app.langfusedev.azure.o2.sk"
@@ -351,7 +351,7 @@
  },
  "asistent.o2.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "asistent.o2.sk",
@@ -415,7 +415,7 @@
  },
  "autodiscover.o2.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "autodiscover.o2.sk"
@@ -444,7 +444,7 @@
  },
  "biznisportal.o2.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "biznisportal.o2.sk"
@@ -470,7 +470,7 @@
  },
  "bss.odoo.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "bss.odoo.o2.sk",
@@ -665,7 +665,7 @@
  },
  "business.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "business.o2.sk",
@@ -715,7 +715,7 @@
  },
  "cdn-exponea.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "cdn-exponea.o2.sk"
@@ -744,7 +744,7 @@
  },
  "chat.o2.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "chat.o2.sk"
@@ -788,7 +788,7 @@
  },
  "chatvo.o2.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "chatvo.o2.sk"
@@ -814,7 +814,7 @@
  },
  "chyba.o2.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "chyba.o2.sk"
@@ -843,7 +843,7 @@
  },
  "commhub-lp.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "commhub-lp.o2.sk",
@@ -1355,7 +1355,7 @@
  },
  "datujzodpovedne.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "datujzodpovedne.o2.sk",
@@ -2570,7 +2570,7 @@
  },
  "dev-o2-tv-hisense.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "dev-o2-tv-hisense.o2.sk"
@@ -3037,7 +3037,7 @@
  },
  "dev-o2-tv-lg.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "dev-o2-tv-lg.o2.sk"
@@ -3227,7 +3227,7 @@
  },
  "dev-o2-tv-samsung.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "dev-o2-tv-samsung.o2.sk"
@@ -3637,7 +3637,7 @@
  },
  "dev.api.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "dev.api.o2.sk",
@@ -3698,7 +3698,7 @@
  },
  "dev.api2.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "dev.api2.o2.sk",
@@ -3810,7 +3810,7 @@
  },
  "dev.endy.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "dev.endy.o2.sk",
@@ -3848,7 +3848,7 @@
  },
  "dev.identity.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "dev.identity.o2.sk"
@@ -3992,7 +3992,7 @@
  },
  "dev.payme.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "dev.payme.o2.sk",
@@ -4028,7 +4028,7 @@
  },
  "dev.stela.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "dev.stela.o2.sk",
@@ -4061,7 +4061,7 @@
  },
  "dev.surf.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "dev.surf.o2.sk",
@@ -4093,7 +4093,7 @@
  },
  "dexch.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "dexch.o2.sk"
@@ -4207,7 +4207,7 @@
  },
  "dns.iol.cz": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "dns.iol.cz"
@@ -4441,7 +4441,7 @@
  },
  "dobreveci.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "dobreveci.o2.sk",
@@ -4470,7 +4470,7 @@
  },
  "edu.asistent.o2.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "edu.asistent.o2.sk"
@@ -4496,11 +4496,10 @@
  },
  "elementai.azure.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
-   "elementai.azure.o2.sk",
-   "elementaitest.azure.o2.sk"
+   "elementai.azure.o2.sk"
   ],
   "snapshots": [
    {
@@ -4846,7 +4845,7 @@
  },
  "elementaitest.azure.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "elementaitest.azure.o2.sk"
@@ -5152,7 +5151,7 @@
  },
  "exponea.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "exponea.o2.sk"
@@ -5181,7 +5180,7 @@
  },
  "faktury.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "faktury.o2.sk",
@@ -5208,7 +5207,7 @@
  },
  "info.m.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "info.m.o2.sk"
@@ -5271,7 +5270,7 @@
  },
  "internetnadoma.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "internetnadoma.o2.sk",
@@ -5302,7 +5301,7 @@
  },
  "intranet.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "intranet.o2.sk",
@@ -5332,7 +5331,7 @@
  },
  "ivr.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "ivr.o2.sk"
@@ -5377,7 +5376,7 @@
  },
  "kariera.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "kariera.o2.sk",
@@ -5452,7 +5451,7 @@
  },
  "link.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "link.o2.sk",
@@ -5482,7 +5481,7 @@
  },
  "mapy.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "mapy.o2.sk"
@@ -5529,7 +5528,7 @@
  },
  "mms.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "mms.o2.sk"
@@ -5582,7 +5581,7 @@
  },
  "nastavenia.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "nastavenia.o2.sk",
@@ -5609,7 +5608,7 @@
  },
  "ns2.tel.cz": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "ns2.tel.cz"
@@ -5720,7 +5719,7 @@
  },
  "o2-chromecast.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "o2-chromecast.o2.sk"
@@ -6063,7 +6062,7 @@
  },
  "o2-tv-hisense.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "o2-tv-hisense.o2.sk"
@@ -6618,7 +6617,7 @@
  },
  "o2-tv-lg.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "o2-tv-lg.o2.sk"
@@ -6795,7 +6794,7 @@
  },
  "o2-tv-samsung.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "o2-tv-samsung.o2.sk"
@@ -6935,7 +6934,7 @@
  },
  "o2smsbrana.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "o2smsbrana.o2.sk",
@@ -7009,7 +7008,7 @@
  },
  "ozone.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "ozone.o2.sk"
@@ -7035,7 +7034,7 @@
  },
  "pausaly.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "pausaly.o2.sk",
@@ -7063,7 +7062,7 @@
  },
  "pf.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "pf.o2.sk"
@@ -7112,7 +7111,7 @@
  },
  "pf2018.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "pf2018.o2.sk",
@@ -7170,7 +7169,7 @@
  },
  "ppt-tv.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "ppt-tv.o2.sk"
@@ -7930,7 +7929,7 @@
  },
  "ppt.api2.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "ppt.api2.o2.sk",
@@ -8042,7 +8041,7 @@
  },
  "ppt.asistent.o2.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "ppt.asistent.o2.sk"
@@ -8070,7 +8069,7 @@
  },
  "ppt.design-system.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "ppt.design-system.o2.sk",
@@ -8155,7 +8154,7 @@
  },
  "ppt.identity.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "ppt.identity.o2.sk"
@@ -8365,7 +8364,7 @@
  },
  "ppt.link.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "ppt.link.o2.sk",
@@ -8418,7 +8417,7 @@
  },
  "ppt.odoobss.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "ppt.odoobss.o2.sk"
@@ -8460,7 +8459,7 @@
  },
  "prieskum.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "prieskum.o2.sk",
@@ -8547,7 +8546,7 @@
  },
  "radost.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "radost.o2.sk",
@@ -8578,7 +8577,7 @@
  },
  "rychlostinternetu.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "rychlostinternetu.o2.sk",
@@ -8671,7 +8670,7 @@
  },
  "safe.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "safe.o2.sk",
@@ -8701,7 +8700,7 @@
  },
  "skola.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "skola.o2.sk"
@@ -8730,7 +8729,7 @@
  },
  "smsmarketing.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "smsmarketing.o2.sk"
@@ -13183,7 +13182,7 @@
  },
  "smtp-in.o2.cz": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "smtp-in.o2.cz"
@@ -13211,7 +13210,7 @@
  },
  "soda.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "soda.o2.sk",
@@ -13281,7 +13280,7 @@
  },
  "stg-o2-tv-hisense.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "stg-o2-tv-hisense.o2.sk"
@@ -13857,7 +13856,7 @@
  },
  "stg-o2-tv-lg.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "stg-o2-tv-lg.o2.sk"
@@ -13960,7 +13959,7 @@
  },
  "stg-o2-tv-samsung.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "stg-o2-tv-samsung.o2.sk"
@@ -14404,7 +14403,7 @@
  },
  "sts.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "sts.o2.sk"
@@ -14430,7 +14429,7 @@
  },
  "tracking.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "tracking.o2.sk"
@@ -14459,7 +14458,7 @@
  },
  "tst-tv.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "tst-tv.o2.sk"
@@ -14789,7 +14788,7 @@
  },
  "tst.api2.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "tst.api2.o2.sk",
@@ -14860,7 +14859,7 @@
  },
  "tst.asistent.o2.sk": {
   "first_seen": "2026-10-31T03:59:54+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "tst.asistent.o2.sk"
@@ -14920,7 +14919,7 @@
  },
  "tst.design-system.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "tst.design-system.o2.sk",
@@ -14950,7 +14949,7 @@
  },
  "tst.identity.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "tst.identity.o2.sk"
@@ -15015,7 +15014,7 @@
  },
  "turboboost.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "turboboost.o2.sk"
@@ -15041,7 +15040,7 @@
  },
  "tv.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "tv.o2.sk"
@@ -15900,7 +15899,7 @@
  },
  "www.budlaska.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "www.budlaska.o2.sk"
@@ -15927,7 +15926,7 @@
  "www.o2services.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
   "last_seen": "2026-10-30T21:26:50+00:00",
-  "missed": 15,
+  "missed": 16,
   "names": [
    "www.o2services.o2.sk"
   ],
@@ -15952,7 +15951,7 @@
  },
  "www.smsmarketing.o2.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-14T19:27:41+00:00",
+  "last_seen": "2026-12-15T05:54:32+00:00",
   "missed": 0,
   "names": [
    "www.smsmarketing.o2.sk"
