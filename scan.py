@@ -1134,6 +1134,12 @@ def collect(company, args, memo, dns_merge=None):
         # prudko klesol oproti predoslemu behu, dopln zname hosty z neho,
         # inak stranka ukaze len zlomok (napr. 49 namiesto 216).
         prev_names = set()
+        hist = load_json(HISTORY_DIR / f"{company.get('id')}.json", {})
+        for e in hist.values():
+            for n in e.get("names", []):
+                n = clean_host(n).lower()
+                if n == d or n.endswith("." + d):
+                    prev_names.add(n)
         prev_data = load_json(OUT_FILE, {})
         for pc in prev_data.get("companies", []):
             if pc.get("id") == company.get("id"):
