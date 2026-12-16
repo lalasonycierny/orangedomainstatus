@@ -9162,6 +9162,13 @@
   "kev": false,
   "summary": "In sshd in OpenSSH before 10.0, the DisableForwarding directive does not adhere to the documentation stating that it disables X11 and agent forwarding."
  },
+ "CVE-2025-41117": {
+  "cvss": 6.8,
+  "epss": 0.00269,
+  "fetched": "2026-12-16T15:02:27+00:00",
+  "kev": false,
+  "summary": "Stack traces in Grafana's Explore Traces view can be rendered as raw HTML, and thus inject malicious JavaScript in the browser. This would require malicious JavaScript to be entered into the stack trace field. Only datasources with the Jaeger HTTP API appear to be affected; Jaeger gRPC and Tempo do…"
+ },
  "CVE-2025-49630": {
   "cvss": 7.5,
   "epss": 0.01348,
@@ -9638,6 +9645,41 @@
   "kev": false,
   "summary": "Deserialization of untrusted data in Microsoft Office Outlook allows an unauthorized attacker to perform spoofing over a network."
  },
+ "CVE-2026-21721": {
+  "cvss": 8.1,
+  "epss": 0.00724,
+  "fetched": "2026-12-16T15:02:27+00:00",
+  "kev": false,
+  "summary": "The dashboard permissions API does not verify the target dashboard scope and only checks the dashboards.permissions:* action. As a result, a user who has permission management rights on one dashboard can read and modify permissions on other dashboards. This is an organization‑internal privilege…"
+ },
+ "CVE-2026-21722": {
+  "cvss": 5.3,
+  "epss": 0.00358,
+  "fetched": "2026-12-16T15:02:27+00:00",
+  "kev": false,
+  "summary": "Public dashboards with annotations enabled did not limit their annotation timerange to the locked timerange of the public dashboard. This means one could read the entire history of annotations visible on the specific dashboard, even those outside the locked timerange. This did not leak any…"
+ },
+ "CVE-2026-21724": {
+  "cvss": 5.4,
+  "epss": 0.00299,
+  "fetched": "2026-12-16T15:02:27+00:00",
+  "kev": false,
+  "summary": "A vulnerability has been discovered in Grafana OSS where an authorization bypass in the provisioning contact points API allows users with Editor role to modify protected webhook URLs without the required alert.notifications.receivers.protected:write permission."
+ },
+ "CVE-2026-21725": {
+  "cvss": 2.6,
+  "epss": 0.00182,
+  "fetched": "2026-12-16T15:02:27+00:00",
+  "kev": false,
+  "summary": "A time-of-create-to-time-of-use (TOCTOU) vulnerability lets recently deleted-then-recreated data sources be re-deleted without permission to do so. This requires several very stringent conditions to be met: - The attacker must have admin access to the specific datasource prior to its first…"
+ },
+ "CVE-2026-21727": {
+  "cvss": 3.3,
+  "epss": 0.00232,
+  "fetched": "2026-12-16T15:02:27+00:00",
+  "kev": false,
+  "summary": "A cross-tenant isolation vulnerability was found in Grafana’s Correlations feature affecting legacy correlation records. Due to a backward compatibility condition allowing org_id = 0 records to be returned across organizations, a user with datasource management privileges could read and permanently…"
+ },
  "CVE-2026-22795": {
   "cvss": 5.5,
   "epss": 0.00179,
@@ -9700,6 +9742,48 @@
   "fetched": "2026-12-08T14:34:24+00:00",
   "kev": false,
   "summary": "Deserialization of untrusted data in Microsoft Office SharePoint allows an authorized attacker to execute code over a network."
+ },
+ "CVE-2026-28374": {
+  "cvss": 4.3,
+  "epss": 0.00206,
+  "fetched": "2026-12-16T15:02:27+00:00",
+  "kev": false,
+  "summary": "Editors could delete any annotation, even those they do not have read access to. The editor user cannot create or read the annotations."
+ },
+ "CVE-2026-28376": {
+  "cvss": 6.5,
+  "epss": 0.00341,
+  "fetched": "2026-12-16T15:02:27+00:00",
+  "kev": false,
+  "summary": "The Grafana Live push endpoint can be exploited to cause unbounded memory allocation by sending a large or streaming request body, potentially leading to out-of-memory conditions. An authenticated user with access to the Grafana Live API can trigger this issue."
+ },
+ "CVE-2026-28378": {
+  "cvss": 3.1,
+  "epss": 0.00136,
+  "fetched": "2026-12-16T15:02:27+00:00",
+  "kev": false,
+  "summary": "The public dashboard deletion endpoint does not enforce organization isolation, allowing an Org Admin in one organization to delete public dashboards belonging to a different organization by supplying the target dashboard's identifiers."
+ },
+ "CVE-2026-28379": {
+  "cvss": 6.5,
+  "epss": 0.00272,
+  "fetched": "2026-12-16T15:02:27+00:00",
+  "kev": false,
+  "summary": "A race condition in Grafana Live allows authenticated users with Viewer role to trigger a server crash by sending concurrent requests that cause a fatal map access error. This results in complete service unavailability requiring restart of the Grafana server."
+ },
+ "CVE-2026-28380": {
+  "cvss": 6.5,
+  "epss": 0.00236,
+  "fetched": "2026-12-16T15:02:27+00:00",
+  "kev": false,
+  "summary": "Any Editor could delete any snapshot, even if they have no access to read or write them."
+ },
+ "CVE-2026-28383": {
+  "cvss": 6.5,
+  "epss": 0.00341,
+  "fetched": "2026-12-16T15:02:27+00:00",
+  "kev": false,
+  "summary": "A request to the Grafana plugin resources endpoint can cause unbounded memory allocation by reading the entire request body into memory. An authenticated user can exploit this to trigger an out-of-memory condition, potentially causing a denial of service."
  },
  "CVE-2026-28387": {
   "cvss": 8.1,
@@ -9840,6 +9924,55 @@
   "fetched": "2026-12-08T14:34:24+00:00",
   "kev": false,
   "summary": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Office SharePoint allows an unauthorized attacker to perform spoofing over a network."
+ },
+ "CVE-2026-33375": {
+  "cvss": 6.5,
+  "epss": 0.00493,
+  "fetched": "2026-12-16T15:02:27+00:00",
+  "kev": false,
+  "summary": "The Grafana MSSQL data source plugin contains a logic flaw that allows a low-privileged user (Viewer) to bypass API restrictions and trigger a catastrophic Out-Of-Memory (OOM) memory exhaustion, crashing the host container."
+ },
+ "CVE-2026-33376": {
+  "cvss": 7.4,
+  "epss": 0.00293,
+  "fetched": "2026-12-16T15:02:27+00:00",
+  "kev": false,
+  "summary": "When using an IPv6 allow-list for the Auth Proxy feature, it defaults to /32 addresses. Addresses specifying a mask explicitly are not affected; to mitigate easily, add the desired mask (usually /128) to the addresses. Only auth proxy is affected; Okta, SAML, LDAP, etc are unaffected here."
+ },
+ "CVE-2026-33377": {
+  "cvss": 7.1,
+  "epss": 0.00234,
+  "fetched": "2026-12-16T15:02:27+00:00",
+  "kev": false,
+  "summary": "An Editor can overwrite a dashboard not owned by them to acquire admin on that specific dashboard. The user must have write access to the dashboard to escalate privilege."
+ },
+ "CVE-2026-33378": {
+  "cvss": 6.5,
+  "epss": 0.00341,
+  "fetched": "2026-12-16T15:02:27+00:00",
+  "kev": false,
+  "summary": "Using the $__timeGroup macro, one can achieve an OOM by overloading the server. This requires a SQL datasource. If the server is set up to auto-restart, the impact is minimal or non-existent, as the attack can take upwards of half an hour to crash the server."
+ },
+ "CVE-2026-33380": {
+  "cvss": 6.3,
+  "epss": 0.0038,
+  "fetched": "2026-12-16T15:02:27+00:00",
+  "kev": false,
+  "summary": "A vulnerability in SQL Expressions allows an authenticated attacker to read arbitrary files from the Grafana server's filesystem. Only instances with the sqlExpressions feature toggle enabled are vulnerable."
+ },
+ "CVE-2026-33381": {
+  "cvss": 5.9,
+  "epss": 0.00356,
+  "fetched": "2026-12-16T15:02:27+00:00",
+  "kev": false,
+  "summary": "When a user's access to mint tokens for a service account is revoked, it is sometimes still possible to do so for a few seconds after the event. The user will eventually lose access to do this."
+ },
+ "CVE-2026-33382": {
+  "cvss": 7.5,
+  "epss": 0.00388,
+  "fetched": "2026-12-16T15:02:27+00:00",
+  "kev": false,
+  "summary": "Several Grafana API endpoints, some of them unauthenticated, do not limit the size of the request body before processing it. An attacker can send very large payloads that force excessive memory allocation, potentially exhausting memory and causing a denial of service."
  },
  "CVE-2026-33515": {
   "cvss": 6.5,
@@ -10043,6 +10176,13 @@
   "fetched": "2026-12-11T19:48:49+00:00",
   "kev": false,
   "summary": "Perl versions from 5.9.4 before 5.40.4-RC1, from 5.41.0 before 5.42.2-RC1, from 5.43.0 before 5.43.9 contain a vulnerable version of Compress::Raw::Zlib. Compress::Raw::Zlib is included in the Perl package as a dual-life core module, and is vulnerable to CVE-2026-3381 due to a vendored version of…"
+ },
+ "CVE-2026-42127": {
+  "cvss": 7.5,
+  "epss": 0.00432,
+  "fetched": "2026-12-16T15:02:27+00:00",
+  "kev": false,
+  "summary": "The public dashboard query endpoint does not limit request body size before processing, allowing unauthenticated attackers to trigger excessive memory allocation by sending arbitrarily large JSON payloads. This can lead to denial of service through memory exhaustion. No valid dashboard access token…"
  },
  "CVE-2026-42167": {
   "cvss": 8.1,
@@ -11240,6 +11380,13 @@
   "fetched": "2026-12-11T19:48:51+00:00",
   "kev": false,
   "summary": "Issue summary: A malicious remote peer may flood the local QUIC stack with NEW_CONNECTION_ID frames by avoiding a limit check on how many connection IDs the remote QUIC stack can use. Impact summary: The local QUIC stack sends a RETIRE_CONN_ID frame for every NEW_CONNECTION_ID frame it receives.…"
+ },
+ "CVE-2026-8609": {
+  "cvss": 5.3,
+  "epss": 0.00397,
+  "fetched": "2026-12-16T15:02:27+00:00",
+  "kev": false,
+  "summary": "An unauthenticated attacker can repeatedly call Grafana's OAuth login route with unique values, causing unbounded memory growth that can eventually exhaust memory and crash the Grafana instance (denial of service)."
  },
  "CVE-2026-9076": {
   "cvss": 7.5,
