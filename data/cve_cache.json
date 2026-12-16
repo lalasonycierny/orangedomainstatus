@@ -4787,6 +4787,13 @@
   "kev": false,
   "summary": "In Apache HTTP Server 2.4 release 2.4.37 and prior, mod_session checks the session expiry time before decoding the session. This causes session expiry time to be ignored for mod_session_cookie sessions since the expiry time is loaded when the session is decoded."
  },
+ "CVE-2018-18385": {
+  "cvss": 7.5,
+  "epss": 0.0225,
+  "fetched": "2026-12-16T16:07:49+00:00",
+  "kev": false,
+  "summary": "Asciidoctor in versions < 1.5.8 allows remote attackers to cause a denial of service (infinite loop). The loop was caused by the fact that Parser.next_block was not exhausting all the lines in the reader as the while loop expected it would. This was happening because the regular expression that…"
+ },
  "CVE-2018-19395": {
   "cvss": 7.5,
   "epss": 0.04327,
