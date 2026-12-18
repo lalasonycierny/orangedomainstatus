@@ -49,7 +49,7 @@ jobs:
         run: sudo chmod -R 777 "$GITHUB_WORKSPACE"
 
       - name: ZAP Baseline scan - orange.sk
-        uses: zaproxy/action-baseline@v0.12.0
+        uses: zaproxy/action-baseline@v0.15.0
         continue-on-error: true  # zlyhanie/connection reset na jednom hoste nesmie zastavit dalsie
         with:
           target: 'https://orange.sk'
@@ -68,7 +68,7 @@ jobs:
         run: sudo chmod -R 777 "$GITHUB_WORKSPACE"
 
       - name: ZAP Baseline scan - www.orange.sk
-        uses: zaproxy/action-baseline@v0.12.0
+        uses: zaproxy/action-baseline@v0.15.0
         continue-on-error: true
         with:
           target: 'https://www.orange.sk'
