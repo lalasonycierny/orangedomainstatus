@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Kazdy cielovy host sa skenuje SAMOSTATNE, pretoze jeden moze sediet za inym
       # CDN uzlom/IP a resetovat spojenie, zatial co iny moze fungovat normalne.
@@ -115,7 +115,7 @@ jobs:
 
       - name: Uloz surove reporty ako artifact (aj pri zlyhani)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: websec-raw-reports-baseline
           path: |
@@ -129,10 +129,10 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.cache/pip
           key: ${{ runner.os }}-pip-websec-cryptography
@@ -180,7 +180,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Oprava prav pre ZAP docker volume
         run: sudo chmod -R 777 "$GITHUB_WORKSPACE"
@@ -220,7 +220,7 @@ jobs:
 
       - name: Uloz surove reporty ako artifact (aj pri zlyhani)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: websec-raw-reports-fullscan
           path: |
@@ -233,10 +233,10 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.cache/pip
           key: ${{ runner.os }}-pip-websec-cryptography
