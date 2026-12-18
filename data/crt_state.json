@@ -9,19 +9,21 @@
     "chatbot.4ka.sk",
     "comm.upomienka.4ka.sk",
     "e-prieskumy.4ka.sk",
-    "hra.4ka.sk",
     "posta-wp1.4ka.sk",
     "spotreba.4ka.sk",
     "stats.4ka.sk",
+    "stats.webtest.4ka.sk",
     "tracking.upomienka.4ka.sk",
     "tst-posta-wp1.4ka.sk",
     "upomienka.4ka.sk",
     "webtest-docker.4ka.sk",
+    "webtest.4ka.sk",
     "www.4ka.sk",
+    "www.chat.4ka.sk",
     "www.e-prieskumy.4ka.sk"
    ],
-   "degraded_streak": 3,
-   "updated": "2026-12-17T09:58:17+00:00"
+   "degraded_streak": 0,
+   "updated": "2026-12-18T09:42:41+00:00"
   }
  },
  "o2": {
@@ -258,8 +260,8 @@
     "www.vidnozesinas.o2.sk",
     "www.vidnozestenasi.o2.sk"
    ],
-   "degraded_streak": 0,
-   "updated": "2026-12-17T09:58:06+00:00"
+   "degraded_streak": 1,
+   "updated": "2026-12-18T09:42:12+00:00"
   }
  },
  "orange": {
@@ -552,8 +554,8 @@
     "yealinkdm.hvps.orange.sk",
     "yealinkdm.hvpstest.orange.sk"
    ],
-   "degraded_streak": 0,
-   "updated": "2026-12-17T09:56:41+00:00"
+   "degraded_streak": 1,
+   "updated": "2026-12-18T09:41:23+00:00"
   }
  },
  "telekom": {
@@ -751,8 +753,8 @@
     "young.telekom.sk",
     "zona.telekom.sk"
    ],
-   "degraded_streak": 0,
-   "updated": "2026-12-17T09:57:22+00:00"
+   "degraded_streak": 1,
+   "updated": "2026-12-18T09:41:44+00:00"
   }
  }
 }
