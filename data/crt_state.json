@@ -23,7 +23,7 @@
     "www.e-prieskumy.4ka.sk"
    ],
    "degraded_streak": 0,
-   "updated": "2026-12-18T09:42:41+00:00"
+   "updated": "2026-12-19T09:23:31+00:00"
   }
  },
  "o2": {
@@ -260,8 +260,8 @@
     "www.vidnozesinas.o2.sk",
     "www.vidnozestenasi.o2.sk"
    ],
-   "degraded_streak": 1,
-   "updated": "2026-12-18T09:42:12+00:00"
+   "degraded_streak": 0,
+   "updated": "2026-12-19T09:21:57+00:00"
   }
  },
  "orange": {
@@ -554,8 +554,8 @@
     "yealinkdm.hvps.orange.sk",
     "yealinkdm.hvpstest.orange.sk"
    ],
-   "degraded_streak": 1,
-   "updated": "2026-12-18T09:41:23+00:00"
+   "degraded_streak": 2,
+   "updated": "2026-12-19T09:17:47+00:00"
   }
  },
  "telekom": {
@@ -753,8 +753,8 @@
     "young.telekom.sk",
     "zona.telekom.sk"
    ],
-   "degraded_streak": 1,
-   "updated": "2026-12-18T09:41:44+00:00"
+   "degraded_streak": 0,
+   "updated": "2026-12-19T09:20:10+00:00"
   }
  }
 }
