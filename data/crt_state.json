@@ -22,8 +22,8 @@
     "www.chat.4ka.sk",
     "www.e-prieskumy.4ka.sk"
    ],
-   "degraded_streak": 1,
-   "updated": "2026-12-24T10:30:32+00:00"
+   "degraded_streak": 0,
+   "updated": "2026-12-25T10:42:18+00:00"
   }
  },
  "o2": {
@@ -261,7 +261,7 @@
     "www.vidnozestenasi.o2.sk"
    ],
    "degraded_streak": 0,
-   "updated": "2026-12-24T10:30:04+00:00"
+   "updated": "2026-12-25T10:41:48+00:00"
   }
  },
  "orange": {
@@ -554,8 +554,8 @@
     "yealinkdm.hvps.orange.sk",
     "yealinkdm.hvpstest.orange.sk"
    ],
-   "degraded_streak": 0,
-   "updated": "2026-12-24T10:28:19+00:00"
+   "degraded_streak": 1,
+   "updated": "2026-12-25T10:40:31+00:00"
   }
  },
  "telekom": {
@@ -753,8 +753,8 @@
     "young.telekom.sk",
     "zona.telekom.sk"
    ],
-   "degraded_streak": 1,
-   "updated": "2026-12-24T10:28:59+00:00"
+   "degraded_streak": 2,
+   "updated": "2026-12-25T10:40:51+00:00"
   }
  }
 }
