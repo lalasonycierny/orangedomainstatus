@@ -80,6 +80,11 @@
     "date": "2026-12-27T11:53:02+00:00",
     "findings": 16,
     "status": "failed"
+   },
+   {
+    "date": "2026-12-28T14:07:53+00:00",
+    "findings": 16,
+    "status": "failed"
    }
   ]
  },
@@ -162,6 +167,11 @@
    },
    {
     "date": "2026-12-27T11:53:02+00:00",
+    "findings": 28,
+    "status": "failed"
+   },
+   {
+    "date": "2026-12-28T14:07:53+00:00",
     "findings": 28,
     "status": "failed"
    }
