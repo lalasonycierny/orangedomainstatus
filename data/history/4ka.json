@@ -1,7 +1,7 @@
 {
  "4ka.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-29T11:08:46+00:00",
+  "last_seen": "2026-12-29T13:30:52+00:00",
   "missed": 0,
   "names": [
    "4ka.sk",
@@ -281,12 +281,51 @@
      123,
      443
     ]
+   },
+   {
+    "counts": {
+     "critical": 0,
+     "high": 0,
+     "low": 0,
+     "medium": 0,
+     "unknown": 0
+    },
+    "cve_count": 0,
+    "cve_ids": [],
+    "date": "2026-12-29T13:30:52+00:00",
+    "kev_count": 0,
+    "max_cvss": null,
+    "max_severity": "none",
+    "ports": [
+     80,
+     443
+    ]
+   },
+   {
+    "counts": {
+     "critical": 0,
+     "high": 0,
+     "low": 0,
+     "medium": 0,
+     "unknown": 0
+    },
+    "cve_count": 0,
+    "cve_ids": [],
+    "date": "2026-12-29T13:30:52+00:00",
+    "kev_count": 0,
+    "max_cvss": null,
+    "max_severity": "none",
+    "ports": [
+     80,
+     123,
+     443
+    ]
    }
   ]
  },
  "auth1.ns.swan.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-29T11:08:46+00:00",
+  "last_seen": "2026-12-29T13:30:52+00:00",
   "missed": 0,
   "names": [
    "auth1.ns.swan.sk"
@@ -348,7 +387,7 @@
  },
  "auth2.ns.swan.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-29T11:08:46+00:00",
+  "last_seen": "2026-12-29T13:30:52+00:00",
   "missed": 0,
   "names": [
    "auth2.ns.swan.sk"
@@ -410,7 +449,7 @@
  },
  "auth3.ns.swan.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-29T11:08:46+00:00",
+  "last_seen": "2026-12-29T13:30:52+00:00",
   "missed": 0,
   "names": [
    "auth3.ns.swan.sk"
@@ -436,7 +475,7 @@
  },
  "auth4.ns.swan.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-29T11:08:46+00:00",
+  "last_seen": "2026-12-29T13:30:52+00:00",
   "missed": 0,
   "names": [
    "auth4.ns.swan.sk"
@@ -498,7 +537,7 @@
  },
  "chat.4ka.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-29T11:08:46+00:00",
+  "last_seen": "2026-12-29T13:30:52+00:00",
   "missed": 0,
   "names": [
    "chat.4ka.sk"
@@ -524,7 +563,7 @@
  },
  "chatbot-preprod.4ka.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-29T11:08:46+00:00",
+  "last_seen": "2026-12-29T13:30:52+00:00",
   "missed": 0,
   "names": [
    "chatbot-preprod.4ka.sk",
@@ -555,7 +594,7 @@
  },
  "comm.upomienka.4ka.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-29T11:08:46+00:00",
+  "last_seen": "2026-12-29T13:30:52+00:00",
   "missed": 0,
   "names": [
    "comm.upomienka.4ka.sk"
@@ -581,7 +620,7 @@
  },
  "e-prieskumy.4ka.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-29T11:08:46+00:00",
+  "last_seen": "2026-12-29T13:30:52+00:00",
   "missed": 0,
   "names": [
    "e-prieskumy.4ka.sk",
@@ -611,7 +650,7 @@
  },
  "hra.4ka.sk": {
   "first_seen": "2026-12-03T19:36:31+00:00",
-  "last_seen": "2026-12-29T11:08:46+00:00",
+  "last_seen": "2026-12-29T13:30:52+00:00",
   "missed": 0,
   "names": [
    "hra.4ka.sk"
@@ -967,7 +1006,7 @@
  },
  "mx09.swan.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-29T11:08:46+00:00",
+  "last_seen": "2026-12-29T13:30:52+00:00",
   "missed": 0,
   "names": [
    "mx09.swan.sk"
@@ -995,7 +1034,7 @@
  },
  "mx10.swan.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-29T11:08:46+00:00",
+  "last_seen": "2026-12-29T13:30:52+00:00",
   "missed": 0,
   "names": [
    "mx10.swan.sk"
@@ -1023,7 +1062,7 @@
  },
  "mx11.swan.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-29T11:08:46+00:00",
+  "last_seen": "2026-12-29T13:30:52+00:00",
   "missed": 0,
   "names": [
    "mx11.swan.sk"
@@ -1051,7 +1090,7 @@
  },
  "mx12.swan.sk": {
   "first_seen": "2026-10-30T21:39:46+00:00",
-  "last_seen": "2026-12-29T11:08:46+00:00",
+  "last_seen": "2026-12-29T13:30:52+00:00",
   "missed": 0,
   "names": [
    "mx12.swan.sk"
@@ -1113,7 +1152,7 @@
  },
  "posta-wp1.4ka.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-29T11:08:46+00:00",
+  "last_seen": "2026-12-29T13:30:52+00:00",
   "missed": 0,
   "names": [
    "posta-wp1.4ka.sk"
@@ -1141,7 +1180,7 @@
  },
  "spotreba.4ka.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-29T11:08:46+00:00",
+  "last_seen": "2026-12-29T13:30:52+00:00",
   "missed": 0,
   "names": [
    "spotreba.4ka.sk"
@@ -1171,7 +1210,7 @@
  "stats.4ka.sk": {
   "first_seen": "2026-11-05T04:30:01+00:00",
   "last_seen": "2026-12-12T18:26:16+00:00",
-  "missed": 23,
+  "missed": 24,
   "names": [
    "stats.4ka.sk",
    "www.4ka.sk"
@@ -1200,7 +1239,7 @@
  },
  "tracking.upomienka.4ka.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-29T11:08:46+00:00",
+  "last_seen": "2026-12-29T13:30:52+00:00",
   "missed": 0,
   "names": [
    "tracking.upomienka.4ka.sk"
@@ -1229,7 +1268,7 @@
  },
  "tst-posta-wp1.4ka.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-29T11:08:46+00:00",
+  "last_seen": "2026-12-29T13:30:52+00:00",
   "missed": 0,
   "names": [
    "tst-posta-wp1.4ka.sk"
@@ -1258,7 +1297,7 @@
  },
  "upomienka.4ka.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-29T11:08:46+00:00",
+  "last_seen": "2026-12-29T13:30:52+00:00",
   "missed": 0,
   "names": [
    "upomienka.4ka.sk"
@@ -1816,7 +1855,7 @@
  },
  "webtest-docker.4ka.sk": {
   "first_seen": "2026-10-29T21:06:45+00:00",
-  "last_seen": "2026-12-29T11:08:46+00:00",
+  "last_seen": "2026-12-29T13:30:52+00:00",
   "missed": 0,
   "names": [
    "webtest-docker.4ka.sk"
@@ -1843,7 +1882,7 @@
  "www.4ka.sk": {
   "first_seen": "2026-11-05T04:30:01+00:00",
   "last_seen": "2026-11-15T04:08:26+00:00",
-  "missed": 33,
+  "missed": 34,
   "names": [
    "www.4ka.sk"
   ],
