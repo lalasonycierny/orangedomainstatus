@@ -105,6 +105,11 @@
     "date": "2027-01-01T13:37:19+00:00",
     "findings": 16,
     "status": "failed"
+   },
+   {
+    "date": "2027-01-02T12:12:55+00:00",
+    "findings": 16,
+    "status": "failed"
    }
   ]
  },
@@ -212,6 +217,11 @@
    },
    {
     "date": "2027-01-01T13:37:19+00:00",
+    "findings": 29,
+    "status": "failed"
+   },
+   {
+    "date": "2027-01-02T12:12:55+00:00",
     "findings": 29,
     "status": "failed"
    }

@@ -3551,7 +3551,7 @@
  "CVE-2016-4957": {
   "cvss": 7.5,
   "epss": 0.44936,
-  "fetched": "2026-12-26T11:45:08+00:00",
+  "fetched": "2027-01-02T12:12:22+00:00",
   "kev": false,
   "summary": "ntpd in NTP before 4.2.8p8 allows remote attackers to cause a denial of service (daemon crash) via a crypto-NAK packet. NOTE: this vulnerability exists because of an incorrect fix for CVE-2016-1547."
  },
@@ -4083,21 +4083,21 @@
  "CVE-2016-7431": {
   "cvss": 5.3,
   "epss": 0.08875,
-  "fetched": "2026-12-26T11:45:08+00:00",
+  "fetched": "2027-01-02T12:12:22+00:00",
   "kev": false,
   "summary": "NTP before 4.2.8p9 allows remote attackers to bypass the origin timestamp protection mechanism via an origin timestamp of zero. NOTE: this vulnerability exists because of a CVE-2015-8138 regression."
  },
  "CVE-2016-7433": {
   "cvss": 5.3,
   "epss": 0.09762,
-  "fetched": "2026-12-26T11:45:08+00:00",
+  "fetched": "2027-01-02T12:12:22+00:00",
   "kev": false,
   "summary": "NTP before 4.2.8p9 does not properly perform the initial sync calculations, which allows remote attackers to unspecified impact via unknown vectors, related to a \"root distance that did not include the peer dispersion.\""
  },
  "CVE-2016-7434": {
   "cvss": 7.5,
   "epss": 0.53089,
-  "fetched": "2026-12-26T11:45:08+00:00",
+  "fetched": "2027-01-02T12:12:22+00:00",
   "kev": false,
   "summary": "The read_mru_list function in NTP before 4.2.8p9 allows remote attackers to cause a denial of service (crash) via a crafted mrulist query."
  },
@@ -4230,7 +4230,7 @@
  "CVE-2016-9310": {
   "cvss": 6.5,
   "epss": 0.11072,
-  "fetched": "2026-12-26T11:45:08+00:00",
+  "fetched": "2027-01-02T12:12:22+00:00",
   "kev": false,
   "summary": "The control mode (mode 6) functionality in ntpd in NTP before 4.2.8p9 allows remote attackers to set or unset traps via a crafted control mode packet."
  },
@@ -4251,7 +4251,7 @@
  "CVE-2016-9840": {
   "cvss": 8.8,
   "epss": 0.04875,
-  "fetched": "2026-12-26T11:46:00+00:00",
+  "fetched": "2027-01-02T12:12:22+00:00",
   "kev": false,
   "summary": "inftrees.c in zlib 1.2.8 might allow context-dependent attackers to have unspecified impact by leveraging improper pointer arithmetic."
  },
@@ -5007,21 +5007,21 @@
  "CVE-2017-6451": {
   "cvss": 7.8,
   "epss": 0.00481,
-  "fetched": "2026-12-26T11:45:08+00:00",
+  "fetched": "2027-01-02T12:12:22+00:00",
   "kev": false,
   "summary": "The mx4200_send function in the legacy MX4200 refclock in NTP before 4.2.8p10 and 4.3.x before 4.3.94 does not properly handle the return value of the snprintf function, which allows local users to execute arbitrary code via unspecified vectors, which trigger an out-of-bounds memory write."
  },
  "CVE-2017-6452": {
   "cvss": 7.8,
   "epss": 0.00446,
-  "fetched": "2026-12-26T11:46:00+00:00",
+  "fetched": "2027-01-02T12:12:22+00:00",
   "kev": false,
   "summary": "Stack-based buffer overflow in the Windows installer for NTP before 4.2.8p10 and 4.3.x before 4.3.94 allows local users to have unspecified impact via an application path on the command line."
  },
  "CVE-2017-6455": {
   "cvss": 7.0,
   "epss": 0.00478,
-  "fetched": "2026-12-26T11:45:22+00:00",
+  "fetched": "2027-01-02T12:12:22+00:00",
   "kev": false,
   "summary": "NTP before 4.2.8p10 and 4.3.x before 4.3.94, when using PPSAPI, allows local users to gain privileges via a DLL in the PPSAPI_DLLS environment variable."
  },
@@ -5035,35 +5035,35 @@
  "CVE-2017-6459": {
   "cvss": 5.5,
   "epss": 0.00408,
-  "fetched": "2026-12-26T11:45:08+00:00",
+  "fetched": "2027-01-02T12:12:22+00:00",
   "kev": false,
   "summary": "The Windows installer for NTP before 4.2.8p10 and 4.3.x before 4.3.94 allows local users to have unspecified impact via vectors related to an argument with multiple null bytes."
  },
  "CVE-2017-6460": {
   "cvss": 8.8,
   "epss": 0.02682,
-  "fetched": "2026-12-26T11:46:42+00:00",
+  "fetched": "2027-01-02T12:12:22+00:00",
   "kev": false,
   "summary": "Stack-based buffer overflow in the reslist function in ntpq in NTP before 4.2.8p10 and 4.3.x before 4.3.94 allows remote servers have unspecified impact via a long flagstr variable in a restriction list response."
  },
  "CVE-2017-6462": {
   "cvss": 7.8,
   "epss": 0.00491,
-  "fetched": "2026-12-26T11:45:08+00:00",
+  "fetched": "2027-01-02T12:12:22+00:00",
   "kev": false,
   "summary": "Buffer overflow in the legacy Datum Programmable Time Server (DPTS) refclock driver in NTP before 4.2.8p10 and 4.3.x before 4.3.94 allows local users to have unspecified impact via a crafted /dev/datum device."
  },
  "CVE-2017-6463": {
   "cvss": 6.5,
   "epss": 0.05239,
-  "fetched": "2026-12-26T11:45:24+00:00",
+  "fetched": "2027-01-02T12:12:22+00:00",
   "kev": false,
   "summary": "NTP before 4.2.8p10 and 4.3.x before 4.3.94 allows remote authenticated users to cause a denial of service (daemon crash) via an invalid setting in a :config directive, related to the unpeer option."
  },
  "CVE-2017-6464": {
   "cvss": 6.5,
   "epss": 0.05103,
-  "fetched": "2026-12-26T11:45:31+00:00",
+  "fetched": "2027-01-02T12:12:22+00:00",
   "kev": false,
   "summary": "NTP before 4.2.8p10 and 4.3.x before 4.3.94 allows remote attackers to cause a denial of service (ntpd crash) via a malformed mode configuration directive."
  },
@@ -5273,7 +5273,7 @@
  "CVE-2018-12327": {
   "cvss": 9.8,
   "epss": 0.27051,
-  "fetched": "2026-12-26T11:45:25+00:00",
+  "fetched": "2027-01-02T12:12:22+00:00",
   "kev": false,
   "summary": "Stack-based buffer overflow in ntpq and ntpdc of NTP version 4.2.8p11 allows an attacker to achieve code execution or escalate to higher privileges via a long string as the argument for an IPv4 or IPv6 command-line parameter. NOTE: It is unclear whether there are any common situations in which ntpq…"
  },
@@ -5658,7 +5658,7 @@
  "CVE-2018-2767": {
   "cvss": 3.1,
   "epss": 0.01579,
-  "fetched": "2026-12-26T11:45:25+00:00",
+  "fetched": "2027-01-02T12:12:22+00:00",
   "kev": false,
   "summary": "Vulnerability in the MySQL Server component of Oracle MySQL (subcomponent: Server: Security: Encryption). Supported versions that are affected are 5.5.60 and prior, 5.6.40 and prior and 5.7.22 and prior. Difficult to exploit vulnerability allows low privileged attacker with network access via…"
  },
@@ -5826,21 +5826,21 @@
  "CVE-2018-3054": {
   "cvss": 4.9,
   "epss": 0.03349,
-  "fetched": "2026-12-26T11:45:25+00:00",
+  "fetched": "2027-01-02T12:12:22+00:00",
   "kev": false,
   "summary": "Vulnerability in the MySQL Server component of Oracle MySQL (subcomponent: Server: DDL). Supported versions that are affected are 5.7.22 and prior and 8.0.11 and prior. Easily exploitable vulnerability allows high privileged attacker with network access via multiple protocols to compromise MySQL…"
  },
  "CVE-2018-3056": {
   "cvss": 4.3,
   "epss": 0.02458,
-  "fetched": "2026-12-26T11:45:25+00:00",
+  "fetched": "2027-01-02T12:12:22+00:00",
   "kev": false,
   "summary": "Vulnerability in the MySQL Server component of Oracle MySQL (subcomponent: Server: Security: Privileges). Supported versions that are affected are 5.7.22 and prior and 8.0.11 and prior. Easily exploitable vulnerability allows low privileged attacker with network access via multiple protocols to…"
  },
  "CVE-2018-3058": {
   "cvss": 4.3,
   "epss": 0.02451,
-  "fetched": "2026-12-26T11:45:31+00:00",
+  "fetched": "2027-01-02T12:12:22+00:00",
   "kev": false,
   "summary": "Vulnerability in the MySQL Server component of Oracle MySQL (subcomponent: MyISAM). Supported versions that are affected are 5.5.60 and prior, 5.6.40 and prior and 5.7.22 and prior. Easily exploitable vulnerability allows low privileged attacker with network access via multiple protocols to…"
  },
@@ -5861,28 +5861,28 @@
  "CVE-2018-3062": {
   "cvss": 5.3,
   "epss": 0.02905,
-  "fetched": "2026-12-26T11:45:31+00:00",
+  "fetched": "2027-01-02T12:12:22+00:00",
   "kev": false,
   "summary": "Vulnerability in the MySQL Server component of Oracle MySQL (subcomponent: Server: Memcached). Supported versions that are affected are 5.6.40 and prior, 5.7.22 and prior and 8.0.11 and prior. Difficult to exploit vulnerability allows low privileged attacker with network access via memcached to…"
  },
  "CVE-2018-3064": {
   "cvss": 7.1,
   "epss": 0.03076,
-  "fetched": "2026-12-26T11:45:31+00:00",
+  "fetched": "2027-01-02T12:12:23+00:00",
   "kev": false,
   "summary": "Vulnerability in the MySQL Server component of Oracle MySQL (subcomponent: InnoDB). Supported versions that are affected are 5.6.40 and prior, 5.7.22 and prior and 8.0.11 and prior. Easily exploitable vulnerability allows low privileged attacker with network access via multiple protocols to…"
  },
  "CVE-2018-3065": {
   "cvss": 6.5,
   "epss": 0.03563,
-  "fetched": "2026-12-26T11:45:31+00:00",
+  "fetched": "2027-01-02T12:12:23+00:00",
   "kev": false,
   "summary": "Vulnerability in the MySQL Server component of Oracle MySQL (subcomponent: Server: DML). Supported versions that are affected are 5.7.22 and prior and 8.0.11 and prior. Easily exploitable vulnerability allows low privileged attacker with network access via multiple protocols to compromise MySQL…"
  },
  "CVE-2018-3066": {
   "cvss": 3.3,
   "epss": 0.01949,
-  "fetched": "2026-12-26T11:45:31+00:00",
+  "fetched": "2027-01-02T12:12:23+00:00",
   "kev": false,
   "summary": "Vulnerability in the MySQL Server component of Oracle MySQL (subcomponent: Server: Options). Supported versions that are affected are 5.5.60 and prior, 5.6.40 and prior and 5.7.22 and prior. Difficult to exploit vulnerability allows high privileged attacker with network access via multiple…"
  },
@@ -5930,8 +5930,8 @@
  },
  "CVE-2018-3143": {
   "cvss": 6.5,
-  "epss": 0.03716,
-  "fetched": "2026-12-26T11:45:31+00:00",
+  "epss": 0.03668,
+  "fetched": "2027-01-02T12:12:23+00:00",
   "kev": false,
   "summary": "Vulnerability in the MySQL Server component of Oracle MySQL (subcomponent: InnoDB). Supported versions that are affected are 5.6.41 and prior, 5.7.23 and prior and 8.0.12 and prior. Easily exploitable vulnerability allows low privileged attacker with network access via multiple protocols to…"
  },
